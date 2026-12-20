@@ -1,0 +1,253 @@
+name: Daily research and publishing
+
+# Runs on GitHub's servers every day; no personal computer or phone is involved.
+# 02:17 UTC is 07:17 in Pakistan (Asia/Karachi, UTC+5). GitHub may start scheduled runs late
+# when its servers are busy, and may drop a run under very heavy load; the 06:17 UTC catch-up
+# run only does work when the morning run did not succeed.
+on:
+  schedule:
+    - cron: "17 2 * * *"
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "production = publish to the live site; test = publish to the test site (staging branch); dry-run = write drafts only"
+        type: choice
+        options: [test, production, dry-run]
+        default: test
+      backend:
+        description: "llama = open-source model on this runner; mock = no model (pipeline test); none = research and maintenance only"
+        type: choice
+        options: [llama, mock, none]
+        default: llama
+      model:
+        description: "Model id from config/engine.yaml"
+        type: choice
+        options: [qwen3.5-4b-q4km, gemma-4-e4b-q4, qwen3.5-2b-q4km]
+        default: qwen3.5-4b-q4km
+      max_articles:
+        description: "Upper limit on new articles (blank = config default)"
+        type: string
+        default: ""
+
+permissions:
+  contents: write   # commit articles, reports and state
+  issues: write     # open an issue when a run fails
+
+concurrency:
+  group: minescope-publish
+  cancel-in-progress: false
+
+env:
+  LLAMA_CPP_TAG: b13551
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  run:
+    # Publishing only ever happens from the trusted default branch.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Decide what to run
+        id: plan
+        env:
+          EVENT: ${{ github.event_name }}
+          CRON: ${{ github.event.schedule }}
+          IN_MODE: ${{ inputs.mode }}
+          IN_BACKEND: ${{ inputs.backend }}
+          IN_MODEL: ${{ inputs.model }}
+          IN_MAX: ${{ inputs.max_articles }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, datetime
+          ev = os.environ["EVENT"]; cron = os.environ.get("CRON", "")
+          mode = os.environ.get("IN_MODE") or "production"
+          backend = os.environ.get("IN_BACKEND") or "llama"
+          model = os.environ.get("IN_MODEL") or "qwen3.5-4b-q4km"
+          mx = os.environ.get("IN_MAX") or ""
+          if ev == "schedule":
+              mode, backend, model, mx = "production", "llama", "qwen3.5-4b-q4km", ""
+          if not re.fullmatch(r"[a-z0-9.\-]+", model): raise SystemExit("bad model id")
+          if mx and not mx.isdigit(): raise SystemExit("max_articles must be a number")
+          skip = "false"
+          if ev == "schedule" and cron == "17 6 * * *":
+              try:
+                  st = json.load(open("data/status.json"))
+                  last = (st.get("last_success") or "")[:10]
+                  if last == datetime.datetime.utcnow().date().isoformat():
+                      skip = "true"
+              except FileNotFoundError:
+                  pass
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"mode={mode}\nbackend={backend}\nmodel={model}\nmax={mx}\nskip={skip}\n")
+          print(mode, backend, model, mx, "skip" if skip == "true" else "run")
+          PY
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: steps.plan.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+
+      - name: Install engine
+        if: steps.plan.outputs.skip != 'true'
+        run: pip install -r engine/requirements.txt
+
+      - name: Resolve model file
+        id: model
+        if: steps.plan.outputs.skip != 'true' && steps.plan.outputs.backend == 'llama'
+        env:
+          MODEL_ID: ${{ steps.plan.outputs.model }}
+        run: |
+          python3 - <<'PY'
+          import os, yaml
+          cfg = yaml.safe_load(open("config/engine.yaml"))
+          m = next(x for x in cfg["model"]["candidates"] if x["id"] == os.environ["MODEL_ID"])
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write(f"repo={m['repo']}\nfile={m['file']}\n")
+          PY
+
+      - name: Cache llama.cpp
+        if: steps.plan.outputs.skip != 'true' && steps.plan.outputs.backend == 'llama'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/llama-bin
+          key: llama-${{ env.LLAMA_CPP_TAG }}-${{ runner.os }}
+
+      - name: Cache model
+        if: steps.plan.outputs.skip != 'true' && steps.plan.outputs.backend == 'llama'
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/models
+          key: model-${{ steps.model.outputs.file }}
+
+      - name: Install llama.cpp and download model
+        id: llm
+        if: steps.plan.outputs.skip != 'true' && steps.plan.outputs.backend == 'llama'
+        continue-on-error: true   # without a model the run still researches and maintains
+        env:
+          REPO: ${{ steps.model.outputs.repo }}
+          FILE: ${{ steps.model.outputs.file }}
+        run: |
+          bash scripts/install_llama.sh "$HOME/llama-bin"
+          bash scripts/fetch_model.sh "$REPO" "$FILE" "$HOME/models"
+          echo "path=$HOME/models/$FILE" >> "$GITHUB_OUTPUT"
+
+      - name: Research, write, check, publish and maintain
+        id: engine
+        if: steps.plan.outputs.skip != 'true'
+        working-directory: engine
+        env:
+          MODE: ${{ steps.plan.outputs.mode }}
+          BACKEND: ${{ steps.plan.outputs.backend }}
+          MAXA: ${{ steps.plan.outputs.max }}
+          MODEL_PATH: ${{ steps.llm.outputs.path }}
+          LLM_OK: ${{ steps.llm.outcome }}
+          LLAMA_SERVER: /home/runner/llama-bin/llama-server
+          LD_LIBRARY_PATH: /home/runner/llama-bin
+          LLAMA_LOG: /tmp/llama-server.log
+        run: |
+          args=(run --backend "$BACKEND")
+          if [ "$BACKEND" = "llama" ] && [ "$LLM_OK" != "success" ]; then args=(run --backend none); fi
+          if [ -n "$MODEL_PATH" ]; then args+=(--model "$MODEL_PATH"); fi
+          if [ "$MODE" = "test" ]; then args+=(--test); fi
+          if [ "$MODE" = "dry-run" ]; then args+=(--dry-run); fi
+          if [ -n "$MAXA" ]; then args+=(--max-articles "$MAXA"); fi
+          python -m minescope "${args[@]}"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.plan.outputs.skip != 'true'
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Build and check the site before committing
+        id: build
+        if: steps.plan.outputs.skip != 'true'
+        env:
+          MODE: ${{ steps.plan.outputs.mode }}
+        run: |
+          cd site && npm ci
+          if [ "$MODE" = "test" ]; then export CF_PAGES_BRANCH=staging; fi
+          if ! npm run build || ! node ../scripts/check_site.mjs dist; then
+            echo "Site build failed with the new content. New articles are moved to the hold queue."
+            cd ..
+            mkdir -p "data/holds/build-failed-$(date -u +%F)"
+            git ls-files --others --exclude-standard content/articles | while read -r f; do mv "$f" "data/holds/build-failed-$(date -u +%F)/"; done
+            git checkout -- content/articles
+            echo "failed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Commit and push
+        id: push
+        if: steps.plan.outputs.skip != 'true' && steps.plan.outputs.mode != 'dry-run'
+        env:
+          MODE: ${{ steps.plan.outputs.mode }}
+        run: |
+          git config user.name "minescope-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content data docs
+          if git diff --cached --quiet; then echo "nothing to commit"; echo "sha=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -q -m "Daily run $(date -u +%F): content, reports and state [${MODE}]"
+          if [ "$MODE" = "test" ]; then
+            git push --force origin HEAD:refs/heads/staging
+          else
+            for i in 1 2 3; do
+              git pull --rebase -q origin main && git push origin HEAD:main && break
+              sleep $((i * 10))
+            done
+          fi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Verify the deployment went live
+        if: steps.push.outputs.sha != ''
+        continue-on-error: true
+        env:
+          MODE: ${{ steps.plan.outputs.mode }}
+          SHA: ${{ steps.push.outputs.sha }}
+        run: |
+          BASE=$(python3 -c "import json;print(json.load(open('config/site.json'))['siteUrl'])")
+          if [ "$MODE" = "test" ]; then BASE=$(python3 -c "import sys;u=sys.argv[1];print(u.replace('https://','https://staging.',1))" "$BASE"); fi
+          bash scripts/verify_deploy.sh "$BASE" "$SHA" 900
+
+      - name: Upload drafts and logs
+        if: always() && steps.plan.outputs.skip != 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: run-${{ github.run_id }}
+          path: |
+            data/dryrun/
+            data/quality/
+            /tmp/llama-server.log
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Summary
+        if: always() && steps.plan.outputs.skip != 'true'
+        run: |
+          f=$(ls -t data/reports/*/*.md 2>/dev/null | head -1)
+          [ -n "$f" ] && cat "$f" >> "$GITHUB_STEP_SUMMARY" || echo "No report written." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check run health
+        id: health
+        if: always() && steps.plan.outputs.skip != 'true'
+        run: |
+          python3 -c "import json;s=json.load(open('data/status.json'));print('unhealthy=' + ('true' if s.get('last_errors',0) or s.get('consecutive_failures',0) else 'false'))" >> "$GITHUB_OUTPUT" || echo "unhealthy=true" >> "$GITHUB_OUTPUT"
+
+      - name: Report failure as an issue
+        if: failure() || steps.build.outputs.failed == 'true' || steps.health.outputs.unhealthy == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Daily run problem $(date -u +%F)"
+          gh issue create --title "$title" --body "The daily MineScope run had a problem. Details: $RUN_URL" --label automation 2>/dev/null \
+            || gh issue create --title "$title" --body "The daily MineScope run had a problem. Details: $RUN_URL"

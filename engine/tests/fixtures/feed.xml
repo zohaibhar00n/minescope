@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Test Survey News</title><link>https://www.survey.example.gov/news</link><description>t</description>
+<item><title>Survey updates critical mineral deposit database with 2,140 new sites</title>
+<link>https://www.survey.example.gov/news/critical-mineral-database-update?utm_source=rss</link>
+<pubDate>Thu, 17 Dec 2026 15:00:00 GMT</pubDate><description>The survey added copper, lithium and rare earth deposits.</description></item>
+<item><title>Unrelated: annual staff picnic photos</title><link>https://www.survey.example.gov/news/picnic</link><pubDate>Thu, 17 Dec 2026 15:00:00 GMT</pubDate><description>Fun day.</description></item>
+</channel></rss>

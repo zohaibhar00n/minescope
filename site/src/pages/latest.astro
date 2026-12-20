@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { CATEGORIES, getArticles } from '../lib/site';
+const all = await getArticles();
+---
+<Base title="Latest articles" description="Every MineScope article, newest first, with filters by section.">
+  <div class="container">
+    <div class="page-head"><div class="kicker">All sections</div><h1>Latest articles</h1></div>
+    <div class="filters" role="group" aria-label="Filter by section">
+      <button type="button" data-filter="" aria-pressed="true">All</button>
+      {CATEGORIES.map((c) => <button type="button" data-filter={c.key} aria-pressed="false">{c.nav}</button>)}
+      <input type="search" id="q" placeholder="Filter by title" aria-label="Filter by title" />
+    </div>
+    {all.length === 0 ? <div class="empty">Nothing published yet.</div> : <div class="grid" id="list">{all.map((a) => <ArticleCard article={a} />)}</div>}
+    <p class="muted" id="none" hidden>No articles match this filter.</p>
+  </div>
+  <script>
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const q = document.getElementById('q') as HTMLInputElement | null;
+    let cat = '';
+    function apply() {
+      const term = (q?.value || '').toLowerCase().trim();
+      let shown = 0;
+      document.querySelectorAll<HTMLElement>('#list > article').forEach((el) => {
+        const ok = (!cat || el.dataset.category === cat) && (!term || (el.dataset.title || '').includes(term));
+        el.hidden = !ok; if (ok) shown++;
+      });
+      const none = document.getElementById('none'); if (none) none.hidden = shown !== 0;
+    }
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      cat = b.dataset.filter || '';
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      apply();
+    }));
+    q?.addEventListener('input', apply);
+  </script>
+</Base>

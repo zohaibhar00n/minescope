@@ -1,0 +1,437 @@
+# MineScope source registry.
+# Every source the research run reads is listed here. Nothing else is fetched except the
+# pages these sources link to (and only on the same official domain, or on domains listed in `follow_domains`).
+#
+# Fields
+#   id             unique key
+#   name           display name
+#   publisher      organisation responsible for the content
+#   category       default MineScope category key (config/categories.json)
+#   url            official human-readable page
+#   method         rss | atom | crossref | html   (how the source is read)
+#   feed           feed / API / listing URL used by the method
+#   tier           primary (official body: government, agency, university, company, journal)
+#                  secondary (trade or science news; discovery only, never sole evidence)
+#   reliability    1-5 (5 = official primary record)
+#   discovery_only true = items are leads; an article needs a primary source on top
+#   restrictions   publication limits we follow (copyright, attribution)
+#   keywords       optional: an item must match one of these to be considered
+#   link_pattern   html method only: regex for item links on the listing page
+#   follow_domains domains whose pages may be fetched when an item links to them
+#
+# Live status (last successful check, failures, item counts) is written by the
+# research run to data/source_status.json, not here.
+
+defaults:
+  restrictions: "Summarise and link; do not reproduce text or images."
+
+sources:
+  # ---------------- Geological surveys and mineral agencies (primary) ----------------
+  - id: usgs-national-news
+    name: USGS National News Releases
+    publisher: U.S. Geological Survey
+    category: critical-minerals
+    url: https://www.usgs.gov/news/news-releases/national-news-releases
+    method: rss
+    feed: https://www.usgs.gov/news/149248/feed
+    tier: primary
+    reliability: 5
+    keywords: [mineral, critical, mining, lithium, rare earth, copper, cobalt, nickel, graphite, gold, deposit, resource assessment, geologic map]
+    restrictions: "US federal government work, generally public domain; still cite and link."
+
+  - id: usgs-technical-announcements
+    name: USGS Technical Announcements
+    publisher: U.S. Geological Survey
+    category: critical-minerals
+    url: https://www.usgs.gov/news/technical-announcements
+    method: rss
+    feed: https://www.usgs.gov/news/149249/feed
+    tier: primary
+    reliability: 5
+    keywords: [mineral, critical, mining, lithium, rare earth, copper, cobalt, nickel, graphite, deposit, commodity]
+    restrictions: "US federal government work, generally public domain; still cite and link."
+
+  - id: usgs-mrp-news
+    name: USGS Mineral Resources Program news
+    publisher: U.S. Geological Survey
+    category: critical-minerals
+    url: https://www.usgs.gov/programs/mineral-resources-program/news
+    method: html
+    feed: https://www.usgs.gov/programs/mineral-resources-program/news
+    link_pattern: '^https://www\.usgs\.gov/news/[a-z-]+/[a-z0-9-]+$'
+    tier: primary
+    reliability: 5
+
+  - id: usgs-minerals-periodicals
+    name: USGS mineral commodity periodicals
+    publisher: U.S. Geological Survey, National Minerals Information Center
+    category: critical-minerals
+    url: https://www.usgs.gov/centers/national-minerals-information-center
+    method: rss
+    feed: https://minerals.usgs.gov/rss/mineral-commodity-periodicals.rss
+    tier: primary
+    reliability: 5
+
+  - id: nrcan-news
+    name: Natural Resources Canada news releases
+    publisher: Natural Resources Canada
+    category: critical-minerals
+    url: https://natural-resources.canada.ca/news
+    method: atom
+    feed: https://api.io.canada.ca/io-server/gc/news/en/v2?dept=naturalresourcescanada&type=newsreleases&sort=publishedDate&orderBy=desc&pick=30&format=atom
+    tier: primary
+    reliability: 5
+    keywords: [mineral, mining, critical, lithium, rare earth, graphite, nickel, copper, battery]
+    restrictions: "Government of Canada content; cite and link (non-commercial reproduction terms apply to copying, which we do not do)."
+
+  - id: ga-news
+    name: Geoscience Australia news
+    publisher: Geoscience Australia
+    category: critical-minerals
+    url: https://www.ga.gov.au/news
+    method: html
+    feed: https://www.ga.gov.au/news
+    link_pattern: '^https://www\.ga\.gov\.au/news/[a-z0-9-]+$'
+    tier: primary
+    reliability: 5
+
+  - id: bgs-news
+    name: British Geological Survey news
+    publisher: British Geological Survey
+    category: critical-minerals
+    url: https://www.bgs.ac.uk/news/
+    method: rss
+    feed: https://www.bgs.ac.uk/feed/?post_type=news
+    tier: primary
+    reliability: 5
+    keywords: [mineral, critical, mining, lithium, rare earth, resource]
+
+  - id: iea-news
+    name: IEA news and reports
+    publisher: International Energy Agency
+    category: critical-minerals
+    url: https://www.iea.org/news
+    method: html
+    feed: https://www.iea.org/news
+    link_pattern: '^https://www\.iea\.org/news/[a-z0-9-]+$'
+    tier: primary
+    reliability: 5
+    keywords: [critical mineral, mineral, lithium, copper, nickel, cobalt, graphite, rare earth, mining, battery]
+    restrictions: "IEA material is copyrighted (CC BY 4.0 for many reports; check each). Cite; do not reproduce charts."
+
+  - id: doe-news
+    name: U.S. Department of Energy newsroom
+    publisher: U.S. Department of Energy
+    category: critical-minerals
+    url: https://www.energy.gov/newsroom
+    method: rss
+    feed: https://www.energy.gov/rss/newsroom.xml
+    tier: primary
+    reliability: 5
+    keywords: [critical mineral, critical materials, lithium, rare earth, graphite, mining, battery materials]
+
+  - id: eu-crm
+    name: European Commission, critical raw materials
+    publisher: European Commission
+    category: critical-minerals
+    url: https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials_en
+    method: html
+    feed: https://single-market-economy.ec.europa.eu/sectors/raw-materials/areas-specific-interest/critical-raw-materials_en
+    link_pattern: '^https://single-market-economy\.ec\.europa\.eu/news/[a-z0-9-]+_en$'
+    tier: primary
+    reliability: 5
+
+  # ---------------- Pakistan (primary) ----------------
+  - id: gsp-pakistan
+    name: Geological Survey of Pakistan
+    publisher: Geological Survey of Pakistan
+    category: mining-industry
+    url: https://www.gsp.gov.pk/
+    method: html
+    feed: https://www.gsp.gov.pk/
+    link_pattern: '^https://www\.gsp\.gov\.pk/.*(news|notice|press).*'
+    tier: primary
+    reliability: 4
+
+  # ---------------- Companies (primary) ----------------
+  - id: riotinto-news
+    name: Rio Tinto news releases
+    publisher: Rio Tinto
+    category: mining-industry
+    url: https://www.riotinto.com/en/news/releases
+    method: html
+    feed: https://www.riotinto.com/en/news/releases
+    link_pattern: '^https://www\.riotinto\.com/en/news/releases/\d{4}/[a-z0-9-]+$'
+    tier: primary
+    reliability: 4
+    restrictions: "Company statements: report as the company's claims, attributed."
+
+  - id: bhp-news
+    name: BHP news
+    publisher: BHP
+    category: mining-industry
+    url: https://www.bhp.com/news/media-centre/releases
+    method: html
+    feed: https://www.bhp.com/news/media-centre/releases
+    link_pattern: '^https://www\.bhp\.com/news/media-centre/releases/\d{4}/\d{2}/[a-z0-9-]+$'
+    tier: primary
+    reliability: 4
+    restrictions: "Company statements: report as the company's claims, attributed."
+
+  - id: angloamerican-news
+    name: Anglo American press releases
+    publisher: Anglo American
+    category: mining-industry
+    url: https://www.angloamerican.com/media/press-releases
+    method: html
+    feed: https://www.angloamerican.com/media/press-releases
+    link_pattern: '^https://www\.angloamerican\.com/media/press-releases/\d{4}/[a-z0-9-]+$'
+    tier: primary
+    reliability: 4
+    restrictions: "Company statements: report as the company's claims, attributed."
+
+  - id: albemarle-news
+    name: Albemarle news releases
+    publisher: Albemarle Corporation
+    category: lithium
+    url: https://investors.albemarle.com/news-and-events/news
+    method: html
+    feed: https://investors.albemarle.com/news-and-events/news
+    link_pattern: '^https://investors\.albemarle\.com/news-releases/news-release-details/[a-z0-9-]+$'
+    tier: primary
+    reliability: 4
+    restrictions: "Company statements: report as the company's claims, attributed."
+
+  # ---------------- Research (primary metadata) ----------------
+  - id: crossref-minerals-engineering
+    name: Minerals Engineering (journal metadata via Crossref)
+    publisher: Elsevier, via Crossref
+    category: research
+    url: https://www.sciencedirect.com/journal/minerals-engineering
+    method: crossref
+    feed: "issn:0892-6875"
+    tier: primary
+    reliability: 4
+    restrictions: "Use titles, authors, dates and DOI links only. Do not reproduce abstracts."
+
+  - id: crossref-hydrometallurgy
+    name: Hydrometallurgy (journal metadata via Crossref)
+    publisher: Elsevier, via Crossref
+    category: research
+    url: https://www.sciencedirect.com/journal/hydrometallurgy
+    method: crossref
+    feed: "issn:0304-386X"
+    tier: primary
+    reliability: 4
+    restrictions: "Use titles, authors, dates and DOI links only. Do not reproduce abstracts."
+
+  - id: crossref-ijmst
+    name: International Journal of Mining Science and Technology (Crossref)
+    publisher: Elsevier / China University of Mining and Technology, via Crossref
+    category: research
+    url: https://www.sciencedirect.com/journal/international-journal-of-mining-science-and-technology
+    method: crossref
+    feed: "issn:2095-2686"
+    tier: primary
+    reliability: 4
+    restrictions: "Open access (CC BY-NC-ND for most papers). Titles and links only."
+
+  - id: crossref-minerals-mdpi
+    name: Minerals (MDPI, open access, via Crossref)
+    publisher: MDPI, via Crossref
+    category: research
+    url: https://www.mdpi.com/journal/minerals
+    method: crossref
+    feed: "issn:2075-163X"
+    tier: primary
+    reliability: 3
+    keywords: [flotation, leaching, lithium, rare earth, grinding, comminution, beneficiation, tailings, separation, ore]
+    restrictions: "CC BY 4.0 papers; still link rather than copy."
+
+  - id: crossref-rock-mech
+    name: International Journal of Rock Mechanics and Mining Sciences (Crossref)
+    publisher: Elsevier, via Crossref
+    category: research
+    url: https://www.sciencedirect.com/journal/international-journal-of-rock-mechanics-and-mining-sciences
+    method: crossref
+    feed: "issn:1365-1609"
+    tier: primary
+    reliability: 4
+    restrictions: "Titles and links only."
+
+  # ---------------- Opportunities ----------------
+  - id: jobsacuk-phd-geology
+    name: jobs.ac.uk PhD listings (earth sciences, mining, materials)
+    publisher: jobs.ac.uk
+    category: scholarships
+    url: https://www.jobs.ac.uk/phd
+    method: rss
+    feed: https://www.jobs.ac.uk/jobs/phds/?format=rss&keywords=mining%20OR%20mineral%20OR%20geology%20OR%20metallurgy
+    tier: secondary
+    reliability: 3
+    discovery_only: true
+    keywords: [mining, mineral, metallurg, geolog, lithium, rare earth, critical metal, ore, tailings, geotechn]
+    restrictions: "Aggregator: each listing must be confirmed on the university's own page before publication."
+
+  - id: euraxess-jobs
+    name: EURAXESS research job offers
+    publisher: European Commission (EURAXESS)
+    category: scholarships
+    url: https://euraxess.ec.europa.eu/jobs/search
+    method: html
+    feed: https://euraxess.ec.europa.eu/jobs/search?keywords=mining%20mineral%20processing
+    link_pattern: '^https://euraxess\.ec\.europa\.eu/jobs/\d+$'
+    tier: secondary
+    reliability: 4
+    discovery_only: true
+    keywords: [mining, mineral, metallurg, geolog, lithium, rare earth, raw material, ore]
+    restrictions: "Portal of institution-posted offers; confirm on the institution's page."
+
+  - id: erasmus-mundus-catalogue
+    name: Erasmus Mundus Joint Masters catalogue
+    publisher: European Education and Culture Executive Agency
+    category: scholarships
+    url: https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en
+    method: html
+    feed: https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en
+    link_pattern: '^https?://[^ ]+$'
+    tier: primary
+    reliability: 5
+    keywords: [mining, mineral, raw material, geolog, metallurg, resource]
+
+  - id: daad-scholarships
+    name: DAAD scholarship database
+    publisher: German Academic Exchange Service (DAAD)
+    category: scholarships
+    url: https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/
+    method: html
+    feed: https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/?status=&origin=&subjectGrps=&daad=&intention=&q=mining&page=1&detail=
+    link_pattern: '^https://www2\.daad\.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/\?.*detail=\d+.*$'
+    tier: primary
+    reliability: 5
+
+  - id: chevening
+    name: Chevening Scholarships
+    publisher: UK Foreign, Commonwealth and Development Office (Chevening)
+    category: scholarships
+    url: https://www.chevening.org/scholarships/
+    method: html
+    feed: https://www.chevening.org/scholarships/
+    link_pattern: '^https://www\.chevening\.org/scholarships/[a-z0-9-]+/?$'
+    tier: primary
+    reliability: 5
+
+  - id: australia-awards
+    name: Australia Awards Scholarships
+    publisher: Australian Government, Department of Foreign Affairs and Trade
+    category: scholarships
+    url: https://www.dfat.gov.au/people-to-people/australia-awards/australia-awards-scholarships
+    method: html
+    feed: https://www.dfat.gov.au/people-to-people/australia-awards/australia-awards-scholarships
+    link_pattern: '^https://www\.dfat\.gov\.au/people-to-people/australia-awards/[a-z0-9-]+$'
+    tier: primary
+    reliability: 5
+
+  - id: mext-japan
+    name: MEXT scholarships (Study in Japan)
+    publisher: Government of Japan, MEXT
+    category: scholarships
+    url: https://www.studyinjapan.go.jp/en/smap-stopj-applications-research.html
+    method: html
+    feed: https://www.studyinjapan.go.jp/en/smap-stopj-applications-research.html
+    link_pattern: '^https://www\.studyinjapan\.go\.jp/en/[a-z0-9-]+\.html$'
+    tier: primary
+    reliability: 5
+
+  - id: hec-pakistan-scholarships
+    name: HEC Pakistan scholarships
+    publisher: Higher Education Commission, Pakistan
+    category: scholarships
+    url: https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx
+    method: html
+    feed: https://www.hec.gov.pk/english/scholarshipsgrants/Pages/default.aspx
+    link_pattern: '^https://www\.hec\.gov\.pk/english/scholarshipsgrants/[^ ]+\.aspx$'
+    tier: primary
+    reliability: 5
+
+  - id: csm-graduate-funding
+    name: Colorado School of Mines graduate admissions and funding
+    publisher: Colorado School of Mines
+    category: scholarships
+    url: https://www.mines.edu/graduate-admissions/
+    method: html
+    feed: https://www.mines.edu/graduate-admissions/
+    link_pattern: '^https://www\.mines\.edu/graduate-admissions/[a-z0-9-]+/?$'
+    tier: primary
+    reliability: 5
+
+  # ---------------- Careers (primary pages; change detection) ----------------
+  - id: riotinto-graduates
+    name: Rio Tinto graduate programmes
+    publisher: Rio Tinto
+    category: careers
+    url: https://www.riotinto.com/en/careers/graduates-students
+    method: html
+    feed: https://www.riotinto.com/en/careers/graduates-students
+    link_pattern: '^https://www\.riotinto\.com/en/careers/graduates-students/[a-z0-9-]+$'
+    tier: primary
+    reliability: 4
+
+  - id: bhp-graduates
+    name: BHP students and graduates
+    publisher: BHP
+    category: careers
+    url: https://www.bhp.com/careers/students-and-graduates
+    method: html
+    feed: https://www.bhp.com/careers/students-and-graduates
+    link_pattern: '^https://www\.bhp\.com/careers/students-and-graduates/[a-z0-9-]+$'
+    tier: primary
+    reliability: 4
+
+  - id: lucky-cement-careers
+    name: Lucky Cement careers
+    publisher: Lucky Cement Limited
+    category: careers
+    url: https://www.lucky-cement.com/careers/
+    method: html
+    feed: https://www.lucky-cement.com/careers/
+    link_pattern: '^https://www\.lucky-cement\.com/.*(career|job|trainee|gte).*'
+    tier: primary
+    reliability: 4
+
+  - id: ogdcl-careers
+    name: OGDCL careers
+    publisher: Oil and Gas Development Company Limited
+    category: careers
+    url: https://www.ogdcl.com/careers
+    method: html
+    feed: https://www.ogdcl.com/careers
+    link_pattern: '^https://www\.ogdcl\.com/.*(career|job|vacanc).*'
+    tier: primary
+    reliability: 4
+
+  # ---------------- Secondary news (discovery only) ----------------
+  - id: mining-com
+    name: MINING.COM
+    publisher: Glacier Media
+    category: mining-industry
+    url: https://www.mining.com/
+    method: rss
+    feed: https://www.mining.com/feed/
+    tier: secondary
+    reliability: 3
+    discovery_only: true
+    restrictions: "Copyrighted news. Used only to discover stories; the article must rest on the primary source it reports."
+
+  - id: eurekalert-earth
+    name: EurekAlert! earth science releases
+    publisher: AAAS (EurekAlert!)
+    category: research
+    url: https://www.eurekalert.org/
+    method: rss
+    feed: https://www.eurekalert.org/rss/earth_science.xml
+    tier: secondary
+    reliability: 3
+    discovery_only: true
+    keywords: [mining, mineral, lithium, rare earth, ore, metal recovery, tailings, critical mineral, copper, battery recycling]
+    restrictions: "Institution press releases; follow to the institution or paper."

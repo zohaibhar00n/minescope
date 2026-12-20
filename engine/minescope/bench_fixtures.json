@@ -1,0 +1,48 @@
+{
+  "_note": "Synthetic fact sheets used only to benchmark models. Never published.",
+  "tasks": [
+    {
+      "kind": "news",
+      "source_title": "Agency releases updated assessment of lithium resources in the Northern Basin",
+      "publisher": "Example Geological Survey",
+      "facts": [
+        "The Example Geological Survey released an updated assessment of lithium resources in the Northern Basin on 12 March 2026.",
+        "The assessment estimates 4.2 million tonnes of lithium carbonate equivalent in identified brine resources.",
+        "The previous assessment, published in 2021, estimated 2.9 million tonnes.",
+        "The survey drilled 37 new wells between 2023 and 2025 to collect brine samples.",
+        "Average lithium concentration in the sampled brines was 310 milligrams per litre.",
+        "The survey said the increase mainly reflects new data from deeper aquifers below 800 metres.",
+        "The report does not estimate how much of the resource is economically recoverable.",
+        "Direct lithium extraction pilot projects are under way at two sites in the basin, according to the survey."
+      ]
+    },
+    {
+      "kind": "scholarship",
+      "source_title": "Fully funded PhD studentship in sustainable flotation of critical minerals",
+      "publisher": "Example University School of Mines",
+      "facts": [
+        "The studentship covers tuition fees at the home and international rate for 3.5 years.",
+        "Successful candidates receive a tax-free stipend of 21,000 pounds per year.",
+        "Applicants should hold, or expect to obtain, a first-class or upper second-class degree in mining engineering, chemical engineering or a related subject.",
+        "The studentship is open to UK and international applicants.",
+        "The closing date for applications is 31 January 2027 at 23:59 GMT.",
+        "Applicants must submit a CV, a cover letter, academic transcripts and the names of two referees.",
+        "The project will study the flotation of fine rare earth mineral particles using biodegradable collectors.",
+        "The expected start date is 1 October 2027."
+      ]
+    },
+    {
+      "kind": "guide",
+      "source_title": "Bond work index and comminution energy",
+      "publisher": "MineScope knowledge card",
+      "facts": [
+        "Bond's equation gives the specific energy for grinding as W = 10 Wi (1/sqrt(P80) - 1/sqrt(F80)), with W in kWh per tonne and P80 and F80 in micrometres.",
+        "Wi is the Bond work index of the ore, in kWh per tonne.",
+        "F80 is the size that 80 percent of the feed passes, and P80 is the size that 80 percent of the product passes.",
+        "For an ore with Wi = 14 kWh per tonne, F80 = 2000 micrometres and P80 = 100 micrometres, W = 10 x 14 x (1/10 - 1/44.72) = 10.87 kWh per tonne.",
+        "The Bond ball mill work index test is run in a standard 305 mm by 305 mm laboratory ball mill.",
+        "The equation applies best in the ball milling size range, roughly from a few millimetres down to about 75 micrometres."
+      ]
+    }
+  ]
+}

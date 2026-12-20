@@ -1,0 +1,26 @@
+---
+import { articleUrl, categoryByKey, effectiveStatus, formatDate, type Article } from '../lib/site';
+interface Props { article: Article; showCategory?: boolean }
+const { article, showCategory = true } = Astro.props;
+const d = article.data;
+const status = effectiveStatus(article);
+const cat = categoryByKey(d.category);
+---
+<article class:list={['card', { 'opp-card': !!d.opportunity }]} data-category={d.category} data-status={status ?? ''} data-title={d.title.toLowerCase()}>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    {showCategory && cat && <a class="kicker" href={`/category/${cat.key}/`} style="text-decoration:none">{cat.nav}</a>}
+    {status && <span class:list={['badge', status]}>{status}</span>}
+    {d.sponsored && <span class="badge sponsored">Sponsored</span>}
+    {d.test && <span class="badge test">Test</span>}
+  </div>
+  <h3><a href={articleUrl(article)}>{d.title}</a></h3>
+  <p>{d.description}</p>
+  {d.opportunity && (
+    <dl class="opp-facts">
+      <dt>Organisation</dt><dd>{d.opportunity.organisation}</dd>
+      {d.opportunity.level && (<><dt>Level</dt><dd>{d.opportunity.level}</dd></>)}
+      <dt>Deadline</dt><dd>{d.opportunity.deadline && d.opportunity.deadline !== 'unknown' ? formatDate(d.opportunity.deadline) : 'Not stated on the official page'}</dd>
+    </dl>
+  )}
+  <div class="meta">{formatDate(d.date)}{d.updated && ` · updated ${formatDate(d.updated)}`}</div>
+</article>

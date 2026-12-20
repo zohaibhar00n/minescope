@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { getArticles, tagSlug } from '../../lib/site';
+export async function getStaticPaths() {
+  const all = await getArticles();
+  const map = new Map<string, { name: string; items: typeof all }>();
+  for (const a of all) for (const t of a.data.tags) {
+    const s = tagSlug(t); if (!s) continue;
+    if (!map.has(s)) map.set(s, { name: t, items: [] });
+    map.get(s)!.items.push(a);
+  }
+  return [...map.entries()].map(([tag, v]) => ({ params: { tag }, props: v }));
+}
+const { name, items } = Astro.props;
+---
+<Base title={`Articles tagged ${name}`} description={`MineScope articles about ${name}.`} noindex={items.length < 2}>
+  <div class="container">
+    <div class="page-head"><div class="kicker">Tag</div><h1>{name}</h1></div>
+    <ArticleList articles={items} />
+  </div>
+</Base>

@@ -1,0 +1,47 @@
+# Domains accepted as "official" for scholarship and vacancy pages, in addition to:
+#   - the domains of primary sources in config/sources.yaml
+#   - government and academic suffixes (.gov, .gov.xx, .gc.ca, .edu, .edu.xx, .ac.xx, .europa.eu, .int)
+# Add a domain here only after checking that it belongs to the university, funder or employer itself.
+domains:
+  - chevening.org
+  - daad.de
+  - studyinjapan.go.jp
+  - mines.edu
+  - cam.ac.uk
+  - imperial.ac.uk
+  - exeter.ac.uk
+  - camborneschoolofmines.co.uk
+  - mcgill.ca
+  - ubc.ca
+  - utoronto.ca
+  - queensu.ca
+  - ualberta.ca
+  - uq.edu.au
+  - unsw.edu.au
+  - curtin.edu.au
+  - adelaide.edu.au
+  - wits.ac.za
+  - uct.ac.za
+  - tu-freiberg.de
+  - rwth-aachen.de
+  - tu-clausthal.de
+  - ltu.se
+  - aalto.fi
+  - kth.se
+  - ntnu.no
+  - unileoben.ac.at
+  - polimi.it
+  - kit.edu
+  - lucky-cement.com
+  - ogdcl.com
+  - riotinto.com
+  - bhp.com
+  - angloamerican.com
+  - glencore.com
+  - vale.com
+  - albemarle.com
+  - sqm.com
+  - teck.com
+  - newmont.com
+  - barrick.com
+  - antofagasta.co.uk

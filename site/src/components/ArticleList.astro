@@ -1,0 +1,9 @@
+---
+import ArticleCard from './ArticleCard.astro';
+import type { Article } from '../lib/site';
+interface Props { articles: Article[]; empty?: string; showCategory?: boolean }
+const { articles, empty = 'No articles have passed our checks for this section yet. The daily research run adds new pieces only when they meet the editorial standard.', showCategory = true } = Astro.props;
+---
+{articles.length === 0 ? <div class="empty">{empty}</div> : (
+  <div class="grid">{articles.map((a) => <ArticleCard article={a} showCategory={showCategory} />)}</div>
+)}

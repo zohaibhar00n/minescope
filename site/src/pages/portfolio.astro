@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+// Portfolio entries live in content/founder/portfolio.json and are shown only when approved.
+const files = import.meta.glob('../../../content/founder/portfolio.json', { eager: true }) as Record<string, any>;
+const data = (Object.values(files)[0] as any)?.default as { projects?: { title: string; summary: string; skills?: string[]; link?: string; period?: string }[]; interests?: string[] } | undefined;
+const approved = SITE.founder.approved && data && (data.projects?.length ?? 0) > 0;
+---
+<Base title="Founder's Engineering Portfolio" description="Engineering projects and research interests of MineScope's founder." noindex={!approved}>
+  <div class="container">
+    <div class="page-head"><div class="kicker">About</div><h1>Engineering portfolio</h1></div>
+    {approved ? (
+      <>
+        {data!.interests && data!.interests.length > 0 && <p class="lede">Research interests: {data!.interests.join(', ')}.</p>}
+        <div class="grid">{data!.projects!.map((p) => (
+          <article class="card"><h3>{p.link ? <a href={p.link}>{p.title}</a> : p.title}</h3>{p.period && <div class="meta">{p.period}</div>}<p>{p.summary}</p>{p.skills && <div class="meta">{p.skills.join(' · ')}</div>}</article>
+        ))}</div>
+      </>
+    ) : <div class="notice">This portfolio will be published once the founder has chosen and approved the projects to show.</div>}
+  </div>
+</Base>

@@ -1,0 +1,27 @@
+# dependencies and builds
+node_modules/
+site/dist/
+site/.astro/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# models and binaries (downloaded on the runner, never committed)
+*.gguf
+models/
+llama.cpp/
+llama-bin/
+
+# local environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# run-local files
+data/state/run.lock
+data/dryrun/
+/tmp/
+.DS_Store

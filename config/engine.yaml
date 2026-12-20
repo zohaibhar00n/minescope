@@ -1,0 +1,60 @@
+# MineScope research and publishing engine settings.
+user_agent: "MineScopeBot/1.0 (+https://minescope.pages.dev/research-methodology/)"
+http:
+  timeout_seconds: 25
+  max_bytes: 3000000          # refuse pages larger than 3 MB
+  per_host_delay_seconds: 3   # politeness delay between requests to the same host
+  retries: 2
+
+research:
+  lookback_days_min: 3        # always look this far back (covers delayed or missed runs)
+  lookback_days_max: 21       # never consider items older than this as "new"
+  max_candidates_per_source: 8
+  max_articles_per_run: 3     # upper bound, not a target
+  max_attempts_per_run: 6     # stop drafting after this many attempts (time budget)
+  min_relevance: 2.0
+
+relevance_keywords:
+  strong: [mining, mine, mineral, minerals, ore, critical mineral, critical minerals, rare earth, rare earths, lithium, copper, nickel, cobalt, graphite, gold, flotation, leaching, hydrometallurgy, metallurgy, beneficiation, comminution, tailings, geological survey, deposit, exploration]
+  medium: [battery, metals, resource, refinery, refining, smelter, processing, geology, geotechnical, rock mechanics, quarry, cement, scholarship, phd, studentship, graduate, trainee, internship, fellowship]
+
+model:
+  # The daily run uses the first model whose file is available. Benchmark results are in docs/benchmarks/.
+  candidates:
+    - id: qwen3.5-4b-q4km
+      repo: bartowski/Qwen_Qwen3.5-4B-GGUF
+      file: Qwen_Qwen3.5-4B-Q4_K_M.gguf
+      licence: Apache-2.0
+      licence_url: https://huggingface.co/Qwen/Qwen3.5-4B
+    - id: gemma-4-e4b-q4
+      repo: ggml-org/gemma-4-E4B-it-GGUF
+      file: gemma-4-E4B-it-Q4_0.gguf
+      licence: Apache-2.0
+      licence_url: https://huggingface.co/google/gemma-4-E4B-it
+    - id: qwen3.5-2b-q4km
+      repo: unsloth/Qwen3.5-2B-GGUF
+      file: Qwen3.5-2B-Q4_K_M.gguf
+      licence: Apache-2.0
+      licence_url: https://huggingface.co/Qwen/Qwen3.5-2B
+  context_size: 8192
+  threads: 4
+  temperature: 0.4
+  max_tokens_article: 1600
+  request_timeout_seconds: 900
+
+quality:
+  publish_threshold: 85
+  max_source_ngram_overlap: 0.12     # share of 8-word sequences copied from any source
+  max_similarity_existing: 0.45      # Jaccard on 5-word shingles vs published articles
+  min_words: { news: 450, scholarship: 400, job: 300, research: 350, guide: 700, career: 500, explainer: 500 }
+  max_words: 1800
+  title_length: [25, 95]
+  description_length: [80, 165]
+  min_sources: 1
+  opportunity_requires_deadline: true
+
+publishing:
+  articles_dir: content/articles
+  holds_dir: data/holds
+  reports_dir: data/reports
+  author: MineScope Desk

@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import { CATEGORIES, getArticles } from '../../lib/site';
+export async function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { key: c.key }, props: { c } }));
+}
+const { c } = Astro.props;
+const items = (await getArticles()).filter((a) => a.data.category === c.key);
+const ld = {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).toString() },
+    { '@type': 'ListItem', position: 2, name: c.name, item: new URL(`/category/${c.key}/`, Astro.site).toString() },
+  ],
+};
+---
+<Base title={c.name} description={c.description} jsonLd={[ld]}>
+  <div class="container">
+    <div class="breadcrumbs"><a href="/">Home</a> › {c.name}</div>
+    <div class="page-head"><div class="kicker">Section</div><h1>{c.name}</h1><p class="lede">{c.description}</p></div>
+    {(c.key === 'scholarships' || c.key === 'careers') && <p><a href="/opportunities/">See all open opportunities with status filters →</a></p>}
+    <ArticleList articles={items} showCategory={false} />
+  </div>
+</Base>

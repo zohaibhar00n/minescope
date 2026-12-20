@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { getArticles, effectiveStatus } from '../lib/site';
+const opps = (await getArticles()).filter((a) => a.data.opportunity);
+const order = { open: 0, upcoming: 1, unverified: 2, closed: 3 } as const;
+opps.sort((a, b) => (order[effectiveStatus(a) ?? 'unverified'] - order[effectiveStatus(b) ?? 'unverified']) || ((a.data.opportunity?.deadline ?? '9999').localeCompare(b.data.opportunity?.deadline ?? '9999')));
+---
+<Base title="Scholarships, jobs and funded positions" description="Funded MS and PhD positions, scholarships, graduate programmes and jobs in mining and mineral engineering, each checked against its official page.">
+  <div class="container">
+    <div class="page-head"><div class="kicker">Opportunities</div><h1>Scholarships, jobs and funded positions</h1>
+      <p class="lede">Each listing links to the official page and shows the date we last checked it. Statuses update daily, and closed opportunities stay visible but marked closed.</p></div>
+    <div class="filters" role="group" aria-label="Filter by status">
+      <button type="button" data-status="" aria-pressed="false">All</button>
+      <button type="button" data-status="open" aria-pressed="true">Open</button>
+      <button type="button" data-status="upcoming" aria-pressed="false">Upcoming</button>
+      <button type="button" data-status="closed" aria-pressed="false">Closed</button>
+    </div>
+    {opps.length === 0 ? <div class="empty">No opportunities have passed verification yet.</div> : <div class="grid" id="opps">{opps.map((a) => <ArticleCard article={a} />)}</div>}
+    <p class="muted" id="none" hidden>Nothing with this status right now.</p>
+    <div class="box warn" style="margin-top:28px">MineScope is not affiliated with these universities or employers and cannot help with individual applications. Always confirm deadlines and eligibility on the official page.</div>
+  </div>
+  <script>
+    const bs = document.querySelectorAll<HTMLButtonElement>('[data-status]');
+    function apply(s: string) {
+      let n = 0;
+      document.querySelectorAll<HTMLElement>('#opps > article').forEach((el) => { const ok = !s || el.dataset.status === s; el.hidden = !ok; if (ok) n++; });
+      const none = document.getElementById('none'); if (none) none.hidden = n !== 0;
+    }
+    bs.forEach((b) => b.addEventListener('click', () => { bs.forEach((x) => x.setAttribute('aria-pressed', String(x === b))); apply(b.dataset.status || ''); }));
+    apply('open');
+  </script>
+</Base>

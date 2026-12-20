@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search" description="Search MineScope articles.">
+  <div class="container">
+    <div class="page-head"><h1>Search MineScope</h1></div>
+    <link href="/pagefind/pagefind-ui.css" rel="stylesheet" />
+    <div id="search"></div>
+    <script is:inline src="/pagefind/pagefind-ui.js"></script>
+    <script is:inline>
+      window.addEventListener('DOMContentLoaded', () => {
+        const ui = new PagefindUI({ element: '#search', showSubResults: true, showImages: false });
+        const q = new URLSearchParams(location.search).get('q');
+        if (q) ui.triggerSearch(q);
+      });
+    </script>
+    <noscript><p>Search needs JavaScript. You can browse <a href="/latest/">all articles</a> instead.</p></noscript>
+  </div>
+</Base>

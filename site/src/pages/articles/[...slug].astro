@@ -1,0 +1,125 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import { SITE, getArticles, categoryByKey, effectiveStatus, formatDate, readingMinutes, tagSlug, type Article } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const all = await getArticles();
+  return all.map((a) => ({ params: { slug: a.id }, props: { article: a, all } }));
+}
+const { article, all } = Astro.props as { article: Article; all: Article[] };
+const d = article.data;
+const { Content } = await render(article);
+const cat = categoryByKey(d.category)!;
+const status = effectiveStatus(article);
+const url = new URL(`/articles/${article.id}/`, Astro.site).toString();
+const byId = new Map(all.map((a) => [a.data.contentId, a]));
+let related = d.related.map((id) => byId.get(id)).filter((a): a is Article => !!a && a.id !== article.id);
+if (related.length < 3) related = [...related, ...all.filter((a) => a.id !== article.id && a.data.category === d.category && !related.includes(a))].slice(0, 3);
+
+const ld: object[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': d.type === 'news' ? 'NewsArticle' : 'Article',
+    headline: d.title,
+    description: d.description,
+    datePublished: d.date.toISOString(),
+    dateModified: (d.updated ?? d.date).toISOString(),
+    author: { '@type': 'Organization', name: SITE.name, url: new URL('/about/', Astro.site).toString() },
+    publisher: { '@type': 'Organization', name: SITE.name, logo: { '@type': 'ImageObject', url: new URL('/favicon.svg', Astro.site).toString() } },
+    mainEntityOfPage: url,
+    articleSection: cat.name,
+    keywords: d.tags.join(', '),
+    citation: d.sources.map((s) => s.url),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', Astro.site).toString() },
+      { '@type': 'ListItem', position: 2, name: cat.name, item: new URL(`/category/${cat.key}/`, Astro.site).toString() },
+      { '@type': 'ListItem', position: 3, name: d.title, item: url },
+    ],
+  },
+];
+if (d.faqs.length) ld.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+---
+<Base title={d.title} description={d.description} type="article" jsonLd={ld} published={d.date} modified={d.updated ?? d.date}>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href={`/category/${cat.key}/`}>{cat.name}</a></nav>
+    <div class="article-wrap">
+      <article data-pagefind-body>
+        <header class="article-head">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            <a class="kicker" href={`/category/${cat.key}/`} style="text-decoration:none">{cat.nav}</a>
+            {status && <span class:list={['badge', status]}>{status}</span>}
+            {d.sponsored && <span class="badge sponsored">Sponsored{d.sponsor ? ` by ${d.sponsor}` : ''}</span>}
+            {d.test && <span class="badge test">Test article</span>}
+          </div>
+          <h1>{d.title}</h1>
+          <p class="lede">{d.description}</p>
+          <div class="byline">
+            <span>By {d.author}</span>
+            <span>Published {formatDate(d.date)}</span>
+            {d.updated && <span>Updated {formatDate(d.updated)}</span>}
+            {d.lastVerified && <span>Sources last checked {formatDate(d.lastVerified)}</span>}
+            <span>{readingMinutes(article.body)} min read</span>
+          </div>
+        </header>
+
+        {d.sponsored && <div class="box warn">This is sponsored content paid for by {d.sponsor ?? 'a sponsor'}. It is not independent MineScope research. <a href="/editorial-policy/#sponsored-content">Our sponsored content rules</a>.</div>}
+
+        {d.opportunity && (
+          <section class="box" aria-label="Opportunity details">
+            <h2>Key details (checked {formatDate(d.opportunity.lastChecked)})</h2>
+            <dl class="opp-facts" style="font-size:15px">
+              <dt>Organisation</dt><dd>{d.opportunity.organisation}</dd>
+              {d.opportunity.programme && (<><dt>Programme</dt><dd>{d.opportunity.programme}</dd></>)}
+              {d.opportunity.level && (<><dt>Level</dt><dd>{d.opportunity.level}</dd></>)}
+              {d.opportunity.country && (<><dt>Country</dt><dd>{d.opportunity.country}</dd></>)}
+              {d.opportunity.subjects.length > 0 && (<><dt>Subjects</dt><dd>{d.opportunity.subjects.join(', ')}</dd></>)}
+              <dt>Who can apply</dt><dd>{d.opportunity.nationality ?? 'Not stated on the official page'}</dd>
+              <dt>Funding</dt><dd>{d.opportunity.funding ?? 'Not stated on the official page'}</dd>
+              <dt>Deadline</dt><dd>{d.opportunity.deadline && d.opportunity.deadline !== 'unknown' ? `${formatDate(d.opportunity.deadline)}${d.opportunity.deadlineTimezone ? ` (${d.opportunity.deadlineTimezone})` : ''}` : 'Not stated on the official page'}</dd>
+              <dt>Status</dt><dd>{status}</dd>
+              <dt>Official page</dt><dd><a href={d.opportunity.applyUrl} rel="nofollow noopener" target="_blank">{new URL(d.opportunity.applyUrl).hostname}</a></dd>
+            </dl>
+            {d.opportunity.documents.length > 0 && (<><h3>Documents listed</h3><ul>{d.opportunity.documents.map((x) => <li>{x}</li>)}</ul></>)}
+          </section>
+        )}
+
+        <div class="prose"><Content /></div>
+
+        <AdSlot slot="inArticle" />
+
+        {d.faqs.length > 0 && (
+          <section class="box"><h2>Frequently asked questions</h2>
+            {d.faqs.map((f) => (<><h3 style="margin:12px 0 4px">{f.q}</h3><p style="margin:0">{f.a}</p></>))}
+          </section>
+        )}
+
+        <section class="box" id="sources"><h2>Sources</h2>
+          <ol>{d.sources.map((s) => (
+            <li><a href={s.url} rel="noopener" target="_blank">{s.title}</a>{s.publisher && `, ${s.publisher}`}{s.date && `, ${formatDate(s.date)}`}{s.retrieved && <span class="muted"> (retrieved {formatDate(s.retrieved)})</span>}</li>
+          ))}</ol>
+        </section>
+
+        {d.changelog.length > 0 && (
+          <section class="box"><h2>Update history</h2><ul>{d.changelog.map((c) => <li><strong>{formatDate(c.date)}</strong>: {c.note}</li>)}</ul></section>
+        )}
+
+        {d.tags.length > 0 && <p style="font-size:14px">Tags: {d.tags.map((t, i) => <>{i > 0 && ', '}<a href={`/tags/${tagSlug(t)}/`}>{t}</a></>)}</p>}
+
+        {d.aiAssisted && (
+          <p class="muted" style="font-size:14px">This article was drafted with the help of an open-source AI model from the sources listed above, then passed automated fact, citation and originality checks before publication. <a href="/ai-disclosure/">How we use AI</a> · <a href="/corrections/">Report an error</a></p>
+        )}
+      </article>
+      <aside class="aside-stack" aria-label="More from MineScope">
+        <div class="box"><h3>About this section</h3><p style="margin:0">{cat.description}</p></div>
+        <AdSlot slot="sidebar" />
+        {related.length > 0 && <div><h3 style="font-size:16px;color:var(--navy)">Related reading</h3><div class="aside-stack">{related.map((r) => <ArticleCard article={r} />)}</div></div>}
+      </aside>
+    </div>
+  </div>
+</Base>

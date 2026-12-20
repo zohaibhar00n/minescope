@@ -1,0 +1,18 @@
+---
+// Disclosed affiliate redirect pages. A visit to /go/<id>/ is counted by privacy-friendly page analytics,
+// which is how affiliate clicks are measured without cookies. Links come only from config/affiliates.json,
+// where each entry must be marked verified after the programme's terms were checked.
+import affiliates from '../../../../config/affiliates.json';
+import { SITE } from '../../lib/site';
+export function getStaticPaths() {
+  return (affiliates as any[]).filter((a) => SITE.affiliates.enabled && a.verified && /^https:\/\//.test(a.url)).map((a) => ({ params: { id: a.id }, props: { a } }));
+}
+const { a } = Astro.props as { a: { id: string; name: string; url: string; programme: string } };
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="robots" content="noindex, nofollow" /><title>Leaving MineScope</title>
+<meta http-equiv="refresh" content={`1;url=${a.url}`} />
+{SITE.analytics.cloudflareWebAnalyticsToken && <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: SITE.analytics.cloudflareWebAnalyticsToken })} is:inline></script>}
+</head><body style="font-family:system-ui;padding:40px">
+<p>Taking you to {a.name}. This is an affiliate link ({a.programme}): MineScope may earn a commission at no extra cost to you. <a href={a.url} rel="sponsored nofollow">Continue now</a>.</p>
+</body></html>

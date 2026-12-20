@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import products from '../../../config/products.json';
+const live = (products as any[]).filter((p) => p.status === 'available' && p.url);
+---
+<Base title="Resources for mining engineers" description="Calculation templates, worksheets and study resources from MineScope.">
+  <div class="container" style="max-width:900px">
+    <div class="page-head"><div class="kicker">Resources</div><h1>Resources for mining engineers</h1></div>
+    {live.length ? (
+      <div class="grid">{live.map((p) => <article class="card"><h3><a href={p.url}>{p.title}</a></h3><p>{p.summary}</p><div class="meta">{p.price}</div></article>)}</div>
+    ) : (
+      <p>We are preparing original calculation templates and worksheets (comminution energy, flotation mass balance, sampling error). None are available yet. When they are, this page will list each one with its price and licence terms.</p>
+    )}
+  </div>
+</Base>

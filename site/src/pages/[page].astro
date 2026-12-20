@@ -1,0 +1,19 @@
+---
+// Policy and about pages written in content/pages/*.md
+import { getCollection, render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { formatDate } from '../lib/site';
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((p) => ({ params: { page: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const { Content } = await render(p);
+---
+<Base title={p.data.title} description={p.data.description}>
+  <div class="container" style="max-width:820px">
+    <div class="page-head"><div class="kicker">{p.data.group === 'policy' ? 'Policy' : 'About'}</div><h1>{p.data.title}</h1>
+      <p class="muted" style="font-size:14px">Last updated {formatDate(p.data.updated)}</p></div>
+    <div class="prose" style="padding-bottom:40px"><Content /></div>
+  </div>
+</Base>

@@ -1,0 +1,144 @@
+---
+import '../styles/global.css';
+import { SITE, CATEGORIES, IS_TEST_BUILD } from '../lib/site';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  type?: 'website' | 'article';
+  noindex?: boolean;
+  jsonLd?: object[];
+  published?: Date;
+  modified?: Date;
+}
+const { title, description, type = 'website', noindex = false, jsonLd = [], published, modified } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+const fullTitle = title === SITE.name ? `${SITE.name} | ${SITE.tagline}` : `${title} | ${SITE.name}`;
+const ogImage = new URL('/og-default.png', Astro.site).toString();
+const adsOn = SITE.ads.enabled && /^ca-pub-\d{10,20}$/.test(SITE.ads.adsensePublisherId) && !IS_TEST_BUILD;
+const cfToken = SITE.analytics.cloudflareWebAnalyticsToken;
+const navCats = CATEGORIES.filter((c) => c.key !== 'mining-software');
+const path = Astro.url.pathname;
+const orgLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITE.name,
+  url: Astro.site?.toString(),
+  logo: new URL('/favicon.svg', Astro.site).toString(),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(noindex || IS_TEST_BUILD) && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#0b1f3a" />
+    {SITE.googleSiteVerification && !IS_TEST_BUILD && <meta name="google-site-verification" content={SITE.googleSiteVerification} />}
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {published && <meta property="article:published_time" content={published.toISOString()} />}
+    {modified && <meta property="article:modified_time" content={modified.toISOString()} />}
+    <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
+    {jsonLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
+    {adsOn && (
+      <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${SITE.ads.adsensePublisherId}`} crossorigin="anonymous" is:inline></script>
+    )}
+    {cfToken && !IS_TEST_BUILD && (
+      <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })} is:inline></script>
+    )}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {IS_TEST_BUILD && (
+      <div style="background:#7a3fb0;color:#fff;text-align:center;font-size:13px;padding:6px">Test site. Content here is for pipeline testing and is not indexed.</div>
+    )}
+    <div class="topbar">
+      <div class="container">
+        <span>{SITE.tagline}</span>
+        <span><a href="/rss.xml">RSS</a> · <a href="/editorial-policy/">How we work</a></span>
+      </div>
+    </div>
+    <header class="masthead">
+      <div class="container">
+        <a class="brand" href="/" aria-label={`${SITE.name} home`}>
+          <span class="brand-mark">MINE<span>SCOPE</span></span>
+          <span class="brand-tag">Mining · Minerals · Opportunities</span>
+        </a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav" id="nav-toggle">Menu</button>
+        <nav class="nav" id="site-nav" aria-label="Main">
+          <a href="/latest/" aria-current={path.startsWith('/latest') ? 'page' : undefined}>Latest</a>
+          {navCats.map((c) => (
+            <a href={`/category/${c.key}/`} aria-current={path.startsWith(`/category/${c.key}`) ? 'page' : undefined}>{c.nav}</a>
+          ))}
+          <a href="/about/" aria-current={path.startsWith('/about') ? 'page' : undefined}>About</a>
+          <a class="search-link" href="/search/">Search</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="footer">
+      <div class="container">
+        <div>
+          <div class="brand-mark" style="color:#fff">MINE<span style="color:#6fd6cb">SCOPE</span></div>
+          <p>{SITE.description}</p>
+          <p>Articles are researched and drafted with AI assistance and published only after automated source and fact checks. <a href="/ai-disclosure/" style="text-decoration:underline">Read how</a>.</p>
+        </div>
+        <div>
+          <h3>Sections</h3>
+          <ul>
+            {CATEGORIES.map((c) => <li><a href={`/category/${c.key}/`}>{c.nav}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h3>About</h3>
+          <ul>
+            <li><a href="/about/">About MineScope</a></li>
+            <li><a href="/founder/">About the Founder</a></li>
+            <li><a href="/portfolio/">Founder's Portfolio</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/products/">Resources</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Policies</h3>
+          <ul>
+            <li><a href="/editorial-policy/">Editorial Policy</a></li>
+            <li><a href="/research-methodology/">Research Methodology</a></li>
+            <li><a href="/sources-and-fact-checking/">Sources & Fact-Checking</a></li>
+            <li><a href="/corrections/">Corrections</a></li>
+            <li><a href="/ai-disclosure/">AI-Assisted Content</a></li>
+            <li><a href="/privacy/">Privacy</a></li>
+            <li><a href="/terms/">Terms of Use</a></li>
+            <li><a href="/affiliate-disclosure/">Affiliate Disclosure</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base">
+        <div class="container">© {new Date().getUTCFullYear()} {SITE.name}. Opportunity details change: always confirm on the official page before you apply.</div>
+      </div>
+    </footer>
+    <script>
+      const t = document.getElementById('nav-toggle');
+      const n = document.getElementById('site-nav');
+      t?.addEventListener('click', () => {
+        const open = n?.classList.toggle('open');
+        t.setAttribute('aria-expanded', String(!!open));
+      });
+    </script>
+  </body>
+</html>

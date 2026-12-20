@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+const email = SITE.contactEmail;
+const issues = SITE.repoUrl ? `${SITE.repoUrl.replace(/\/$/, '')}/issues/new` : '';
+---
+<Base title="Contact" description="How to contact MineScope, report an error or suggest a source.">
+  <div class="container" style="max-width:820px">
+    <div class="page-head"><div class="kicker">About</div><h1>Contact MineScope</h1></div>
+    <div class="prose">
+      {email && <p>Email: <a href={`mailto:${email}`}>{email}</a></p>}
+      {issues && <p>To report an error, suggest an official source or flag an expired opportunity, <a href={issues} rel="noopener">open an issue on our public repository</a>. Corrections are handled under our <a href="/corrections/">corrections policy</a>.</p>}
+      {!email && !issues && <p>Contact details are being set up. In the meantime, see our <a href="/corrections/">corrections policy</a>.</p>}
+      <p>We cannot help with individual scholarship or job applications, and we do not accept payment for coverage outside clearly labelled <a href="/editorial-policy/#sponsored-content">sponsored content</a>.</p>
+    </div>
+  </div>
+</Base>

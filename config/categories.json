@@ -1,0 +1,10 @@
+[
+  {"key": "mining-industry", "name": "Mining Industry", "nav": "Mining Industry", "description": "Global mining developments: projects, production, investment, policy and safety, explained from primary sources."},
+  {"key": "critical-minerals", "name": "Critical Minerals & Rare Earths", "nav": "Critical Minerals", "description": "Supply chains, government strategies, discoveries and processing of critical minerals and rare earth elements."},
+  {"key": "lithium", "name": "Lithium Exploration & Processing", "nav": "Lithium Research", "description": "Lithium deposits, brine and hard-rock processing, refining and research."},
+  {"key": "scholarships", "name": "Scholarships & Funded Opportunities", "nav": "Scholarships", "description": "Funded MS and PhD positions and scholarships in mining, mineral processing, metallurgy and geoscience, checked against the official page."},
+  {"key": "careers", "name": "Mining Jobs & Engineering Careers", "nav": "Engineering Careers", "description": "Graduate programmes, vacancies, internships and career guidance for mining and mineral engineers."},
+  {"key": "technical-guides", "name": "Mineral Processing & Technical Guides", "nav": "Technical Guides", "description": "Plain explanations of comminution, flotation, gravity separation, leaching, sampling and mine design, with worked examples."},
+  {"key": "mining-software", "name": "Mining Software & Engineering Technology", "nav": "Software & Tech", "description": "Surpac, AutoCAD, MATLAB, Python, GIS and remote sensing for mining engineers."},
+  {"key": "research", "name": "Research & Scientific Developments", "nav": "Research", "description": "New peer-reviewed work in mining, mineral processing and extractive metallurgy, with links to the papers."}
+]

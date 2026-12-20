@@ -1,0 +1,31 @@
+{
+  "name": "MineScope",
+  "tagline": "Mining Intelligence. Research. Opportunities.",
+  "description": "Independent, source-checked reporting on mining, critical minerals, lithium, mineral processing, research, scholarships and engineering careers.",
+  "siteUrl": "https://minescope.pages.dev",
+  "productionBranch": "main",
+  "testBranch": "staging",
+  "language": "en",
+  "contactEmail": "",
+  "editorialByline": "MineScope Desk",
+  "analytics": {
+    "cloudflareWebAnalyticsToken": ""
+  },
+  "ads": {
+    "enabled": false,
+    "adsensePublisherId": "",
+    "slots": {
+      "inArticle": "",
+      "sidebar": "",
+      "footer": ""
+    }
+  },
+  "affiliates": {
+    "enabled": false
+  },
+  "founder": {
+    "approved": false
+  },
+  "repoUrl": "",
+  "googleSiteVerification": ""
+}

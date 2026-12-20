@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../lib/site';
+// The founder profile is published only after the founder approves the text in content/founder/profile.md
+// and sets "founder.approved": true in config/site.json.
+const files = import.meta.glob('../../../content/founder/profile.md', { eager: true }) as Record<string, any>;
+const profile = Object.values(files)[0];
+const approved = SITE.founder.approved && profile;
+const Content = profile?.Content;
+---
+<Base title="About the Founder" description="The founder of MineScope." noindex={!approved}>
+  <div class="container" style="max-width:820px">
+    <div class="page-head"><div class="kicker">About</div><h1>About the Founder</h1></div>
+    {approved ? <div class="prose"><Content /></div> : (
+      <div class="notice">The founder profile will appear here once the founder has written and approved it. MineScope does not publish personal details, academic records or photographs without that approval.</div>
+    )}
+    <p style="margin-top:24px">MineScope's editorial work is kept separate from the founder's personal experience. Articles are signed "MineScope Desk" and never claim credentials the publication does not have. See the <a href="/editorial-policy/">editorial policy</a>.</p>
+  </div>
+</Base>

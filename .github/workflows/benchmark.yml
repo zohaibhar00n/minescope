@@ -1,0 +1,85 @@
+name: Model benchmark
+
+# Benchmarks candidate open-weight models on the same kind of runner the daily job uses,
+# then commits the results to docs/benchmarks/. Run it by hand from the Actions tab.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  LLAMA_CPP_TAG: b13551
+
+jobs:
+  bench:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        model: [qwen3.5-4b-q4km, gemma-4-e4b-q4, qwen3.5-2b-q4km]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: pip install -r engine/requirements.txt
+      - name: Resolve model
+        id: m
+        env:
+          MODEL_ID: ${{ matrix.model }}
+        run: |
+          python3 - <<'PY'
+          import os, yaml
+          cfg = yaml.safe_load(open("config/engine.yaml"))
+          m = next(x for x in cfg["model"]["candidates"] if x["id"] == os.environ["MODEL_ID"])
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"repo={m['repo']}\nfile={m['file']}\n")
+          PY
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/llama-bin
+          key: llama-${{ env.LLAMA_CPP_TAG }}-${{ runner.os }}
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/models
+          key: model-${{ steps.m.outputs.file }}
+      - name: Install and benchmark
+        env:
+          REPO: ${{ steps.m.outputs.repo }}
+          FILE: ${{ steps.m.outputs.file }}
+          MODEL_ID: ${{ matrix.model }}
+          LLAMA_SERVER: /home/runner/llama-bin/llama-server
+          LD_LIBRARY_PATH: /home/runner/llama-bin
+        run: |
+          bash scripts/install_llama.sh "$HOME/llama-bin"
+          bash scripts/fetch_model.sh "$REPO" "$FILE" "$HOME/models"
+          cd engine && python -m minescope benchmark --model "$HOME/models/$FILE" --model-id "$MODEL_ID" --out docs/benchmarks
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
+        with:
+          name: bench-${{ matrix.model }}
+          path: docs/benchmarks/
+          if-no-files-found: ignore
+
+  record:
+    needs: bench
+    if: always() && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: bench-*
+          path: docs/benchmarks
+          merge-multiple: true
+      - run: |
+          git config user.name "minescope-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/benchmarks
+          git diff --cached --quiet || (git commit -m "Model benchmark results" && git push)

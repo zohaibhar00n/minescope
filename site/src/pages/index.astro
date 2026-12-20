@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import ArticleList from '../components/ArticleList.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { SITE, CATEGORIES, getArticles, articleUrl, categoryByKey, effectiveStatus, formatDate } from '../lib/site';
+const all = await getArticles();
+const editorial = all.filter((a) => !a.data.opportunity);
+const lead = editorial[0] ?? all[0];
+const latest = all.filter((a) => a !== lead).slice(0, 6);
+const openOpps = all.filter((a) => a.data.opportunity && ['open', 'upcoming'].includes(effectiveStatus(a) ?? '')).slice(0, 6);
+const sections = CATEGORIES.map((c) => ({ c, items: all.filter((a) => a.data.category === c.key).slice(0, 3) })).filter((s) => s.items.length);
+const ld = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, url: Astro.site?.toString(), potentialAction: { '@type': 'SearchAction', target: new URL('/search/?q={query}', Astro.site).toString(), 'query-input': 'required name=query' } };
+---
+<Base title={SITE.name} description={SITE.description} jsonLd={[ld]}>
+  <section class="hero">
+    <div class="container">
+      <div>
+        <div class="kicker">Mining intelligence, checked against the source</div>
+        <h1>Mining, critical minerals and the opportunities that come with them.</h1>
+        <p>MineScope tracks official sources every day: geological surveys, government mineral agencies, company releases, universities and journals. We publish only what we can trace back to the original document, and we keep scholarship and job pages up to date as deadlines pass.</p>
+        <p><a href="/research-methodology/">How the research works →</a></p>
+      </div>
+      {lead ? (
+        <a class="hero-feature" href={articleUrl(lead)}>
+          <div class="kicker">{categoryByKey(lead.data.category)?.nav}</div>
+          <h2>{lead.data.title}</h2>
+          <p style="font-size:15.5px">{lead.data.description}</p>
+          <div style="font-size:13px;color:#b8c4d6">{formatDate(lead.data.date)}</div>
+        </a>
+      ) : (
+        <div class="hero-feature"><h2>First articles are on their way</h2><p style="font-size:15.5px">The research run publishes only pieces that pass every source and fact check, so the front page fills gradually.</p></div>
+      )}
+    </div>
+  </section>
+
+  <section class="section"><div class="container">
+    <div class="section-head"><h2>Latest</h2><a href="/latest/">All articles →</a></div>
+    <ArticleList articles={latest} />
+  </div></section>
+
+  <section class="section" style="background:var(--mist)"><div class="container">
+    <div class="section-head"><h2>Open opportunities</h2><a href="/opportunities/">Scholarships and jobs →</a></div>
+    {openOpps.length ? <div class="grid">{openOpps.map((a) => <ArticleCard article={a} />)}</div> : <div class="empty">No open opportunities have passed verification right now. Every listing needs an official application page and a confirmed deadline before it appears here.</div>}
+  </div></section>
+
+  {sections.map(({ c, items }) => (
+    <section class="section"><div class="container">
+      <div class="section-head"><h2>{c.name}</h2><a href={`/category/${c.key}/`}>More →</a></div>
+      <ArticleList articles={items} showCategory={false} />
+    </div></section>
+  ))}
+</Base>
