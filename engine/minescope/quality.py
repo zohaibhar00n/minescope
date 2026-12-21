@@ -19,7 +19,8 @@ AI_TELLS = [
     "rapidly evolving", "plays a crucial role", "plays a vital role", "plays a pivotal role", "it is important to note",
     "it's worth noting", "in conclusion", "in summary", "navigate the", "landscape of", "unlock", "embark", "elevate",
     "seamless", "cutting-edge", "state-of-the-art", "world-class", "groundbreaking", "revolutioniz", "showcas",
-    "underscor", "foster", "bolster", "vibrant", "nestled", "boasts",
+    "underscor", "foster", "bolster", "vibrant", "nestled", "boasts", "vital", "indispensable", "crucial",
+    "paramount", "spectrum of", "a myriad", "plethora", "in the realm of",
 ]
 CHAT_LEFTOVERS = re.compile(r"(as an ai|language model|i hope this helps|let me know|certainly!|here is the article|here's the article|"
                             r"\[insert|\[your |lorem ipsum|xx/xx|tbd\b|todo\b|as of my (last|knowledge))", re.I)
@@ -30,7 +31,7 @@ FAKE_CREDENTIALS = re.compile(r"\b(our (?:team of )?(?:experts|engineers|profess
                               r"(?:Dr|Prof|Engr)\.\s+[A-Z][a-z]+ (?:said|told MineScope))\b", re.I)
 SMALL_INTS = {str(i) for i in range(0, 11)}
 STOPWORDS = set("that this with from have been were their which there these those will would about into than then they them also more most such only other over under after before while where when what your some each both".split())
-SPECULATION = re.compile(r"\b(suggests? that|indicates? (?:that|a)|demonstrates? that|will likely|is likely to|could (?:potentially|significantly)|"
+SPECULATION = re.compile(r"\b(suggests? that|indicates? (?:that|a)|demonstrates? that|(?:will|have|has|are|is) likely|likely to|could (?:potentially|significantly)|may help|could help|"
                          r"is expected to|paves? the way|proves? that|clearly shows?|signals? (?:a|that))\b", re.I)
 HEADING_RE = re.compile(r"^#{1,6} .*$", re.M)
 LIST_MARK_RE = re.compile(r"^\s*(?:\d+[.)]|[-*+])\s+", re.M)
@@ -228,7 +229,8 @@ def evaluate(*, content_id: str, kind: str, body: str, fm: dict[str, Any], facts
     sl = [len(words(s)) for s in sentences(plain)] or [0]
     avg_sl = sum(sl) / len(sl)
     q.stats.update({"flesch": round(fre, 1), "avg_sentence_words": round(avg_sl, 1)})
-    q.add(Check("readability", False, 20 <= fre and avg_sl <= 26, 15, f"Flesch {fre:.0f}, {avg_sl:.0f} words per sentence"))
+    # paper titles in a research digest are jargon by nature, so only sentence length is checked there
+    q.add(Check("readability", False, (kind == "research" or 20 <= fre) and avg_sl <= 26, 15, f"Flesch {fre:.0f}, {avg_sl:.0f} words per sentence"))
 
     tells = [t for t in AI_TELLS if t in plain.lower()]
     corpus_l = corpus.lower()

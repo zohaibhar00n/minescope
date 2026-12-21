@@ -108,6 +108,10 @@ def parse_html(html: str, url: str) -> Document:
             continue
         links.append((urljoin(url, href), normalize_space(a.get_text(" ", strip=True))))
 
+    # Full visible text before cleaning, used only to find a visible publication date near the headline
+    # (many official sites put "By Office of Communications September 29, 2026" in an article header).
+    full_text = normalize_space((soup.body or soup).get_text(" ", strip=True))
+
     for tag in soup(DROP_TAGS):
         tag.decompose()
     for tag in soup.find_all(attrs={"class": DROP_CLASS_RE}):
@@ -132,7 +136,8 @@ def parse_html(html: str, url: str) -> Document:
         # many official pages show the date only as visible text near the top
         from .facts import parse_dates
         from .util import now_utc
-        head = text[:800]
+        pos = full_text.find(title[:60]) if title else -1
+        head = full_text[pos:pos + 1500] if pos >= 0 else text[:800]
         ds = [d for d in parse_dates(head) if d <= now_utc().date()]
         if ds:
             pub = datetime(ds[0].year, ds[0].month, ds[0].day, 12, tzinfo=timezone.utc)

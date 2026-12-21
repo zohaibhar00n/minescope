@@ -104,7 +104,7 @@ class Fetcher:
             raise FetchError(f"refusing non-public host: {parts.hostname}")
         if check_robots and not self.allowed(url):
             self.log.append({"url": url, "status": "robots-disallowed"})
-            raise RobotsDisallowed(url)
+            raise RobotsDisallowed(f"robots.txt does not allow automated access: {url}")
         err: Exception | None = None
         for attempt in range(self.retries + 1):
             self._wait(parts.netloc)

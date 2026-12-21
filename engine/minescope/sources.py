@@ -61,6 +61,8 @@ def load_sources(settings: Settings) -> list[Source]:
     ids = set()
     for raw in reg["sources"]:
         d = {**defaults, **raw}
+        if d.get("enabled") is False:
+            continue
         if d["id"] in ids:
             raise ValueError(f"duplicate source id {d['id']}")
         ids.add(d["id"])

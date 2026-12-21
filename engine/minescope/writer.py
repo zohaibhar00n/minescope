@@ -28,8 +28,8 @@ Rules you must follow:
 TEMPLATES: dict[str, dict[str, Any]] = {
     "news": {"sections": ["What happened", "Background", "Why it matters for the industry", "Technical and economic points", "What to watch next"],
              "guide": "Explain what happened and when, why it matters, the technical significance, and the economic implications, using only the facts."},
-    "research": {"sections": ["What the papers cover", "Themes in this batch", "Why these topics matter for practice", "How to read further"],
-                 "guide": "This is a digest of newly published papers. Describe each paper only from its title, journal and date. Group papers by theme. Do not claim results that the titles do not state."},
+    "research": {"sections": ["Themes in this batch", "The papers", "Where to read them"],
+                 "guide": "This is a digest of newly published papers. Group the papers by theme, then give each paper one or two sentences that explain, in plain words, what its title says it studies and why that topic matters to mining or mineral processing engineers in general. Never describe results, methods or conclusions that the title does not state. Keep 'Where to read them' to two sentences saying the links are in the source list and some papers may be behind a paywall."},
     "scholarship": {"sections": ["About the opportunity", "Who can apply", "Funding", "Deadline and how to apply", "Documents to prepare", "Things to check before applying"],
                     "guide": "Explain the opportunity for a mining or mineral engineering student. Use the official facts for eligibility, funding and the deadline. If a detail is not in the facts, say that the official page does not state it."},
     "job": {"sections": ["About the role", "Who can apply", "Deadline and how to apply", "Skills that help"],
@@ -109,6 +109,19 @@ def clean_body(text: str) -> str:
     # drop any trailing "Sources"/"References" section the model adds; we render sources ourselves
     text = re.split(r"\n##\s*(Sources|References|Source list)\b", text, flags=re.I)[0]
     return text.strip() + "\n"
+
+
+def fit_description(text: str, limit: int = 160) -> str:
+    """Shortens a model-written description at a word boundary so it fits search-result length."""
+    text = normalize_space(text)
+    if len(text) <= limit:
+        return text
+    cut = text[:limit - 1]
+    for sep in (". ", "; ", ", "):
+        i = cut.rfind(sep)
+        if i >= 80:
+            return cut[:i].rstrip(",;") + "."
+    return cut.rsplit(" ", 1)[0].rstrip(",;:") + "."
 
 
 def parse_meta(text: str) -> dict[str, Any]:

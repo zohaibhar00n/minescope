@@ -18,6 +18,7 @@
 #   keywords       optional: an item must match one of these to be considered
 #   link_pattern   html method only: regex for item links on the listing page
 #   follow_domains domains whose pages may be fetched when an item links to them
+#   enabled        false = kept in the registry for the record but not read (see disabled_reason)
 #
 # Live status (last successful check, failures, item counts) is written by the
 # research run to data/source_status.json, not here.
@@ -107,6 +108,8 @@ sources:
     keywords: [mineral, critical, mining, lithium, rare earth, resource]
 
   - id: iea-news
+    enabled: false
+    disabled_reason: "robots.txt disallows automated access (checked 2026-12-21)"
     name: IEA news and reports
     publisher: International Energy Agency
     category: critical-minerals
@@ -167,6 +170,8 @@ sources:
     restrictions: "Company statements: report as the company's claims, attributed."
 
   - id: bhp-news
+    enabled: false
+    disabled_reason: "robots.txt disallows automated access (checked 2026-12-21)"
     name: BHP news
     publisher: BHP
     category: mining-industry
@@ -179,6 +184,8 @@ sources:
     restrictions: "Company statements: report as the company's claims, attributed."
 
   - id: angloamerican-news
+    enabled: false
+    disabled_reason: "robots.txt disallows automated access (checked 2026-12-21)"
     name: Anglo American press releases
     publisher: Anglo American
     category: mining-industry
@@ -261,12 +268,13 @@ sources:
 
   # ---------------- Opportunities ----------------
   - id: jobsacuk-phd-geology
-    name: jobs.ac.uk PhD listings (earth sciences, mining, materials)
+    name: jobs.ac.uk geology listings (PhDs and research posts)
     publisher: jobs.ac.uk
     category: scholarships
-    url: https://www.jobs.ac.uk/phd
-    method: rss
-    feed: https://www.jobs.ac.uk/jobs/phds/?format=rss&keywords=mining%20OR%20mineral%20OR%20geology%20OR%20metallurgy
+    url: https://www.jobs.ac.uk/categories/geology
+    method: html
+    feed: https://www.jobs.ac.uk/categories/geology
+    link_pattern: '^https://www\.jobs\.ac\.uk/job/[A-Z0-9]+/[a-z0-9-]+/?$'
     tier: secondary
     reliability: 3
     discovery_only: true
@@ -300,6 +308,8 @@ sources:
     keywords: [mining, mineral, raw material, geolog, metallurg, resource]
 
   - id: daad-scholarships
+    enabled: false
+    disabled_reason: "robots.txt disallows automated access (checked 2026-12-21)"
     name: DAAD scholarship database
     publisher: German Academic Exchange Service (DAAD)
     category: scholarships
@@ -322,6 +332,8 @@ sources:
     reliability: 5
 
   - id: australia-awards
+    enabled: false
+    disabled_reason: "robots.txt disallows automated access (checked 2026-12-21)"
     name: Australia Awards Scholarships
     publisher: Australian Government, Department of Foreign Affairs and Trade
     category: scholarships
@@ -378,6 +390,8 @@ sources:
     reliability: 4
 
   - id: bhp-graduates
+    enabled: false
+    disabled_reason: "robots.txt disallows automated access (checked 2026-12-21)"
     name: BHP students and graduates
     publisher: BHP
     category: careers
@@ -392,10 +406,10 @@ sources:
     name: Lucky Cement careers
     publisher: Lucky Cement Limited
     category: careers
-    url: https://www.lucky-cement.com/careers/
+    url: https://lucky-cement.com/en/careers
     method: html
-    feed: https://www.lucky-cement.com/careers/
-    link_pattern: '^https://www\.lucky-cement\.com/.*(career|job|trainee|gte).*'
+    feed: https://lucky-cement.com/en/careers/jobs
+    link_pattern: '^https://(www\.)?lucky-cement\.com/en/careers/jobs/[A-Za-z0-9_-]+/?$'
     tier: primary
     reliability: 4
 
@@ -412,6 +426,8 @@ sources:
 
   # ---------------- Secondary news (discovery only) ----------------
   - id: mining-com
+    enabled: false
+    disabled_reason: "robots.txt disallows automated access (checked 2026-12-21)"
     name: MINING.COM
     publisher: Glacier Media
     category: mining-industry
@@ -422,16 +438,3 @@ sources:
     reliability: 3
     discovery_only: true
     restrictions: "Copyrighted news. Used only to discover stories; the article must rest on the primary source it reports."
-
-  - id: eurekalert-earth
-    name: EurekAlert! earth science releases
-    publisher: AAAS (EurekAlert!)
-    category: research
-    url: https://www.eurekalert.org/
-    method: rss
-    feed: https://www.eurekalert.org/rss/earth_science.xml
-    tier: secondary
-    reliability: 3
-    discovery_only: true
-    keywords: [mining, mineral, lithium, rare earth, ore, metal recovery, tailings, critical mineral, copper, battery recycling]
-    restrictions: "Institution press releases; follow to the institution or paper."

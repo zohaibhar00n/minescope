@@ -276,7 +276,7 @@ class Pipeline:
 
         meta = draft.meta
         title = normalize_space(str(meta.get("title") or main_doc.title))[:110]
-        description = normalize_space(str(meta.get("description") or ""))[:200]
+        description = writer.fit_description(str(meta.get("description") or ""))
         tags = [str(t) for t in (meta.get("tags") or [])][:6]
         faqs = []
         corpus_text = " ".join(f.evidence for f in facts)
@@ -392,8 +392,10 @@ class Pipeline:
             att.decision, att.reasons = "deferred", [f"model error: {e}"]
             return att
         meta = draft.meta
-        title = normalize_space(str(meta.get("title") or f"New research in mining and mineral processing: week {week}"))[:110]
-        description = normalize_space(str(meta.get("description") or ""))[:200]
+        # deterministic title: a model-written one tends to promise more than paper titles support
+        title = f"Mining and mineral processing research roundup, {now.day} {now.strftime('%B %Y')}"
+        description = writer.fit_description(
+            f"{len(papers)} new papers from {', '.join(sorted({c.item.extra.get('journal') or c.source.name for c in papers})[:3])} and other journals, grouped by theme with links.")
         tags = [str(t) for t in (meta.get("tags") or ["research", "mineral processing"])][:6]
         slug = self.store.unique_slug(slugify(title, 70), now)
         fm = writer.build_frontmatter(content_id=cid, title=title, description=description, category="research",
