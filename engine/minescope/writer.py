@@ -17,7 +17,7 @@ Rules you must follow:
 1. Use ONLY the numbered facts you are given. Do not add any number, date, name, place, amount, deadline, ranking, salary or requirement that is not in the facts.
 2. After every sentence that uses a fact, put its fact number in square brackets, like [F3]. Sentences that only explain general background need no number, and must contain no figures.
 3. Report company and government statements as their statements ("the company said", "according to the USGS").
-4. Write plain, specific English. No hype, no marketing words, no phrases like "plays a pivotal role", "in today's world", "delve", "testament", "game-changer".
+4. Write plain, specific English. Keep most sentences under 22 words. Never use these words or phrases: vital, crucial, pivotal, essential role, indispensable, paramount, delve, testament, game-changer, landscape, spectrum, in today's world, it is important to note, additionally, furthermore.
 5. Do not copy long phrases from the facts. Explain them in your own words, keeping figures exactly as given.
 6. Do not write a title, a source list or a byline. Start with the opening paragraph.
 7. Use Markdown: ## for section headings, tables only for real data, no bold except table headers.
