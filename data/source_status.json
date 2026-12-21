@@ -1,0 +1,188 @@
+{
+  "albemarle-news": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:43:43Z",
+    "last_item_count": 0,
+    "last_success": "2026-12-21T15:43:43Z",
+    "name": "Albemarle news releases"
+  },
+  "bgs-news": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:43:23Z",
+    "last_item_count": 2,
+    "last_success": "2026-12-21T15:43:23Z",
+    "name": "British Geological Survey news"
+  },
+  "chevening": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:44:36Z",
+    "last_item_count": 0,
+    "last_success": "2026-12-21T15:44:36Z",
+    "name": "Chevening Scholarships"
+  },
+  "crossref-hydrometallurgy": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:43:59Z",
+    "last_item_count": 40,
+    "last_success": "2026-12-21T15:43:59Z",
+    "name": "Hydrometallurgy (journal metadata via Crossref)"
+  },
+  "crossref-ijmst": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:44:02Z",
+    "last_item_count": 0,
+    "last_success": "2026-12-21T15:44:02Z",
+    "name": "International Journal of Mining Science and Technology (Crossref)"
+  },
+  "crossref-minerals-engineering": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:43:51Z",
+    "last_item_count": 40,
+    "last_success": "2026-12-21T15:43:51Z",
+    "name": "Minerals Engineering (journal metadata via Crossref)"
+  },
+  "crossref-minerals-mdpi": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:44:11Z",
+    "last_item_count": 2,
+    "last_success": "2026-12-21T15:44:11Z",
+    "name": "Minerals (MDPI, open access, via Crossref)"
+  },
+  "crossref-rock-mech": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:44:20Z",
+    "last_item_count": 40,
+    "last_success": "2026-12-21T15:44:20Z",
+    "name": "International Journal of Rock Mechanics and Mining Sciences (Crossref)"
+  },
+  "csm-graduate-funding": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:46:43Z",
+    "last_item_count": 0,
+    "last_success": "2026-12-21T15:46:43Z",
+    "name": "Colorado School of Mines graduate admissions and funding"
+  },
+  "doe-news": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:43:26Z",
+    "last_item_count": 1,
+    "last_success": "2026-12-21T15:43:26Z",
+    "name": "U.S. Department of Energy newsroom"
+  },
+  "erasmus-mundus-catalogue": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:44:31Z",
+    "last_item_count": 0,
+    "last_success": "2026-12-21T15:44:31Z",
+    "name": "Erasmus Mundus Joint Masters catalogue"
+  },
+  "eu-crm": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:43:30Z",
+    "last_item_count": 0,
+    "last_success": "2026-12-21T15:43:30Z",
+    "name": "European Commission, critical raw materials"
+  },
+  "euraxess-jobs": {
+    "failures_in_a_row": 1,
+    "last_checked": "2026-12-21T15:44:27Z",
+    "last_error": "HTTP 403",
+    "name": "EURAXESS research job offers"
+  },
+  "ga-news": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:43:19Z",
+    "last_item_count": 113,
+    "last_success": "2026-12-21T15:43:19Z",
+    "name": "Geoscience Australia news"
+  },
+  "gsp-pakistan": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:43:35Z",
+    "last_item_count": 0,
+    "last_success": "2026-12-21T15:43:35Z",
+    "name": "Geological Survey of Pakistan"
+  },
+  "hec-pakistan-scholarships": {
+    "failures_in_a_row": 1,
+    "last_checked": "2026-12-21T15:46:39Z",
+    "last_error": "ConnectTimeout (ConnectTimeout): ed by ConnectTimeoutError(<HTTPSConnection(host='www.hec.gov.pk', port=443) at 0x7f56f82c39b0>, 'Connection to www.hec.gov.pk timed out. (connect timeout=25)'))",
+    "name": "HEC Pakistan scholarships"
+  },
+  "jobsacuk-phd-geology": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:44:24Z",
+    "last_item_count": 1,
+    "last_success": "2026-12-21T15:44:24Z",
+    "name": "jobs.ac.uk geology listings (PhDs and research posts)"
+  },
+  "lucky-cement-careers": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:46:48Z",
+    "last_item_count": 1,
+    "last_success": "2026-12-21T15:46:48Z",
+    "name": "Lucky Cement careers"
+  },
+  "mext-japan": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:44:40Z",
+    "last_item_count": 0,
+    "last_success": "2026-12-21T15:44:40Z",
+    "name": "MEXT scholarships (Study in Japan)"
+  },
+  "nrcan-news": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:43:14Z",
+    "last_item_count": 10,
+    "last_success": "2026-12-21T15:43:14Z",
+    "name": "Natural Resources Canada news releases"
+  },
+  "ogdcl-careers": {
+    "failures_in_a_row": 1,
+    "last_checked": "2026-12-21T15:46:51Z",
+    "last_error": "HTTP 403",
+    "name": "OGDCL careers"
+  },
+  "riotinto-graduates": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:46:44Z",
+    "last_item_count": 0,
+    "last_success": "2026-12-21T15:46:44Z",
+    "name": "Rio Tinto graduate programmes"
+  },
+  "riotinto-news": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:43:40Z",
+    "last_item_count": 0,
+    "last_success": "2026-12-21T15:43:40Z",
+    "name": "Rio Tinto news releases"
+  },
+  "usgs-minerals-periodicals": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:43:11Z",
+    "last_item_count": 48,
+    "last_success": "2026-12-21T15:43:11Z",
+    "name": "USGS mineral commodity periodicals"
+  },
+  "usgs-mrp-news": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:43:07Z",
+    "last_item_count": 15,
+    "last_success": "2026-12-21T15:43:07Z",
+    "name": "USGS Mineral Resources Program news"
+  },
+  "usgs-national-news": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:43:00Z",
+    "last_item_count": 12,
+    "last_success": "2026-12-21T15:43:00Z",
+    "name": "USGS National News Releases"
+  },
+  "usgs-technical-announcements": {
+    "failures_in_a_row": 0,
+    "last_checked": "2026-12-21T15:43:03Z",
+    "last_item_count": 6,
+    "last_success": "2026-12-21T15:43:03Z",
+    "name": "USGS Technical Announcements"
+  }
+}

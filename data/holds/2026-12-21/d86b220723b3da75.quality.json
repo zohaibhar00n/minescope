@@ -1,0 +1,183 @@
+{
+  "checks": [
+    {
+      "detail": "tiers=['primary']",
+      "mandatory": true,
+      "name": "reliable_sources",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "article rests on a fetched primary/official page",
+      "mandatory": true,
+      "name": "primary_source_verified",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "12 sources",
+      "mandatory": true,
+      "name": "citation_completeness",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "all links answered",
+      "mandatory": true,
+      "name": "links_working",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "every figure appears in the source passages",
+      "mandatory": true,
+      "name": "no_unsupported_figures",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "dates consistent",
+      "mandatory": true,
+      "name": "dates_valid",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "max similarity 0.00 with None",
+      "mandatory": true,
+      "name": "not_duplicate",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "15% of 8-word sequences match the source",
+      "mandatory": true,
+      "name": "original_wording",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "[]",
+      "mandatory": true,
+      "name": "no_placeholders_or_chat_text",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "[]",
+      "mandatory": true,
+      "name": "title_not_misleading",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "[]",
+      "mandatory": true,
+      "name": "no_fake_credentials",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "title 64 chars, description 137 chars",
+      "mandatory": true,
+      "name": "seo_metadata",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "no image file used",
+      "mandatory": true,
+      "name": "image_licence",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "849 words (min 250)",
+      "mandatory": true,
+      "name": "length",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "100% of sentences with figures trace to a single fact or cite one; invalid markers []",
+      "mandatory": false,
+      "name": "figure_attribution",
+      "passed": true,
+      "weight": 20
+    },
+    {
+      "detail": "Flesch -5, 20 words per sentence",
+      "mandatory": false,
+      "name": "readability",
+      "passed": true,
+      "weight": 15
+    },
+    {
+      "detail": "stock phrases: []; speculation: []",
+      "mandatory": false,
+      "name": "plain_style",
+      "passed": true,
+      "weight": 10
+    },
+    {
+      "detail": "2 sections",
+      "mandatory": false,
+      "name": "structure",
+      "passed": false,
+      "weight": 10
+    },
+    {
+      "detail": "top word ('minerals', 11) at 1.8%",
+      "mandatory": false,
+      "name": "no_keyword_stuffing",
+      "passed": true,
+      "weight": 10
+    },
+    {
+      "detail": "0 repeated sentences",
+      "mandatory": false,
+      "name": "no_repetition",
+      "passed": true,
+      "weight": 10
+    },
+    {
+      "detail": "5 tags",
+      "mandatory": false,
+      "name": "tags",
+      "passed": true,
+      "weight": 5
+    },
+    {
+      "detail": "alt text present",
+      "mandatory": false,
+      "name": "image_alt_text",
+      "passed": true,
+      "weight": 5
+    },
+    {
+      "detail": "structured explanation from several facts with original wording",
+      "mandatory": false,
+      "name": "added_value",
+      "passed": false,
+      "weight": 15
+    }
+  ],
+  "content_id": "d86b220723b3da75",
+  "decision": "hold",
+  "kind": "research",
+  "reasons": [
+    "score 75 below 85"
+  ],
+  "score": 75,
+  "stats": {
+    "avg_sentence_words": 19.7,
+    "facts": 12,
+    "figure_attribution": 1.0,
+    "flesch": -4.6,
+    "max_similarity_existing": 0.0,
+    "source_8gram_overlap": 0.151,
+    "speculative_phrases": [],
+    "words": 849
+  },
+  "title": "Mining and mineral processing research roundup, 21 December 2026"
+}

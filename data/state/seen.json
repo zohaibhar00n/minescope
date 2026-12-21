@@ -1,0 +1,100 @@
+{
+  "101ebdb7f353addd": {
+    "first_seen": "2026-12-21T15:48:07Z",
+    "reason": "source published 2026-10-29, too old to report as news",
+    "status": "skipped",
+    "updated": "2026-12-21T15:48:07Z"
+  },
+  "1a0befe295479a0c": {
+    "first_seen": "2026-12-21T15:48:32Z",
+    "reason": "no publication date on the source page; recency cannot be verified",
+    "status": "skipped",
+    "updated": "2026-12-21T15:48:32Z"
+  },
+  "1b2c400eb4da6221": {
+    "first_seen": "2026-12-21T15:48:39Z",
+    "reason": "source published 2025-11-06, too old to report as news",
+    "status": "skipped",
+    "updated": "2026-12-21T15:48:39Z"
+  },
+  "3dc7ec1918849e4f": {
+    "first_seen": "2026-12-21T15:48:19Z",
+    "reason": "source published 2026-02-03, too old to report as news",
+    "status": "skipped",
+    "updated": "2026-12-21T15:48:19Z"
+  },
+  "3f0b4ebea1466b0e": {
+    "first_seen": "2026-12-21T15:48:16Z",
+    "reason": "source published 2026-05-13, too old to report as news",
+    "status": "skipped",
+    "updated": "2026-12-21T15:48:16Z"
+  },
+  "3ff192a3477795fc": {
+    "first_seen": "2026-12-21T15:48:06Z",
+    "reason": "source published 2026-05-12, too old to report as news",
+    "status": "skipped",
+    "updated": "2026-12-21T15:48:06Z"
+  },
+  "4b633b5f95438326": {
+    "first_seen": "2026-12-21T15:48:41Z",
+    "reason": "source published 2026-04-28, too old to report as news",
+    "status": "skipped",
+    "updated": "2026-12-21T15:48:41Z"
+  },
+  "4ca01185e5ed0aad": {
+    "first_seen": "2026-12-21T15:48:09Z",
+    "reason": "source published 2026-08-12, too old to report as news",
+    "status": "skipped",
+    "updated": "2026-12-21T15:48:09Z"
+  },
+  "7bb4236ecc2798c4": {
+    "first_seen": "2026-12-21T15:48:48Z",
+    "page_hash": "cf67e03581fff713",
+    "reason": "opportunity not publishable yet: deadline not stated, status unverified",
+    "status": "skipped",
+    "updated": "2026-12-21T15:48:48Z"
+  },
+  "96b9c4dad36803c1": {
+    "first_seen": "2026-12-21T15:48:21Z",
+    "reason": "source published 2025-03-07, too old to report as news",
+    "status": "skipped",
+    "updated": "2026-12-21T15:48:21Z"
+  },
+  "c08271c58c262325": {
+    "first_seen": "2026-12-21T15:48:29Z",
+    "reason": "source published 2026-02-06, too old to report as news",
+    "status": "skipped",
+    "updated": "2026-12-21T15:48:29Z"
+  },
+  "c51dd518d64300bb": {
+    "first_seen": "2026-12-21T15:48:47Z",
+    "page_hash": "d8de1744399f024f",
+    "reason": "opportunity not publishable yet: deadline not stated, status unverified",
+    "status": "skipped",
+    "updated": "2026-12-21T15:48:47Z"
+  },
+  "c9f84915f5b7b6dc": {
+    "first_seen": "2026-12-21T15:48:28Z",
+    "reason": "source published 2024-03-19, too old to report as news",
+    "status": "skipped",
+    "updated": "2026-12-21T15:48:28Z"
+  },
+  "d70639138bd3a823": {
+    "first_seen": "2026-12-21T15:48:25Z",
+    "reason": "source published 2024-08-01, too old to report as news",
+    "status": "skipped",
+    "updated": "2026-12-21T15:48:25Z"
+  },
+  "f8abd291fb0142f6": {
+    "first_seen": "2026-12-21T15:48:12Z",
+    "reason": "source published 2026-08-02, too old to report as news",
+    "status": "skipped",
+    "updated": "2026-12-21T15:48:12Z"
+  },
+  "fe34467182eff122": {
+    "first_seen": "2026-12-21T15:48:36Z",
+    "reason": "no publication date on the source page; recency cannot be verified",
+    "status": "skipped",
+    "updated": "2026-12-21T15:48:36Z"
+  }
+}

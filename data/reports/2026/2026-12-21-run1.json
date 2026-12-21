@@ -1,0 +1,305 @@
+{
+  "attempts": [
+    {
+      "content_id": "d86b220723b3da75",
+      "decision": "held",
+      "item_id": "2026-W52",
+      "kind": "research",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "score 75 below 85"
+      ],
+      "score": 75,
+      "seconds": 0.0,
+      "source_id": "crossref",
+      "title": "Mining and mineral processing research roundup, 21 December 2026",
+      "url": ""
+    },
+    {
+      "content_id": "61c795ab058ba55b",
+      "decision": "skipped",
+      "item_id": "3ff192a3477795fc",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "source published 2026-05-12, too old to report as news"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "usgs-mrp-news",
+      "title": "USGS, NASA Map Critical Minerals from 65,000 Feet",
+      "url": "https://www.usgs.gov/news/national-news-release/usgs-nasa-map-critical-minerals-65000-feet"
+    },
+    {
+      "content_id": "65f5e75a3206c4bc",
+      "decision": "skipped",
+      "item_id": "101ebdb7f353addd",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "source published 2026-10-29, too old to report as news"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "ga-news",
+      "title": "Geoscience Australia supporting Australia’s critical minerals future",
+      "url": "https://www.ga.gov.au/news/geoscience-australia-supporting-australias-critical-minerals-future"
+    },
+    {
+      "content_id": "cfa8f7e2991ff27e",
+      "decision": "skipped",
+      "item_id": "4ca01185e5ed0aad",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "source published 2026-08-12, too old to report as news"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "ga-news",
+      "title": "New global database advances critical minerals research",
+      "url": "https://www.ga.gov.au/news/new-global-database-advances-critical-minerals-research"
+    },
+    {
+      "content_id": "747e74458c8e487a",
+      "decision": "skipped",
+      "item_id": "f8abd291fb0142f6",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "source published 2026-08-02, too old to report as news"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "ga-news",
+      "title": "Australian Mineral Exploration Review reveals steady investment and changing commodity focus",
+      "url": "https://www.ga.gov.au/news/australian-mineral-exploration-review-reveals-steady-investment-and-changing-commodity-focus"
+    },
+    {
+      "content_id": "f753bcfa9779c802",
+      "decision": "skipped",
+      "item_id": "3f0b4ebea1466b0e",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "source published 2026-05-13, too old to report as news"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "ga-news",
+      "title": "New facilities strengthen Australia’s critical minerals capability",
+      "url": "https://www.ga.gov.au/news/new-facilities-strengthen-australias-critical-minerals-capability"
+    },
+    {
+      "content_id": "a0b27abf326ea265",
+      "decision": "skipped",
+      "item_id": "3dc7ec1918849e4f",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "source published 2026-02-03, too old to report as news"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "ga-news",
+      "title": "Mineral potential assessment reveals new areas for likely unconformity-related rare earth element discoveries",
+      "url": "https://www.ga.gov.au/news/mineral-potential-assessment-reveals-new-areas-for-likely-unconformity-related-rare-earth-element-discoveries"
+    },
+    {
+      "content_id": "d6fa2383e88eabc1",
+      "decision": "skipped",
+      "item_id": "96b9c4dad36803c1",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "source published 2025-03-07, too old to report as news"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "ga-news",
+      "title": "Australia takes world leading role in global critical minerals supply",
+      "url": "https://www.ga.gov.au/news/australia-takes-world-leading-role-in-global-critical-minerals-supply"
+    },
+    {
+      "content_id": "dc2c9670155fde23",
+      "decision": "skipped",
+      "item_id": "d70639138bd3a823",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "source published 2024-08-01, too old to report as news"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "ga-news",
+      "title": "Critical Minerals Mapping Initiative database updated to over 25,000 samples",
+      "url": "https://www.ga.gov.au/news/critical-minerals-mapping-initiative-database-updated-to-over-25000-samples"
+    },
+    {
+      "content_id": "5bdf7b8e21cd94b3",
+      "decision": "skipped",
+      "item_id": "c9f84915f5b7b6dc",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "source published 2024-03-19, too old to report as news"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "ga-news",
+      "title": "New report shows Australia’s critical minerals are leading the way",
+      "url": "https://www.ga.gov.au/news/new-report-shows-australias-critical-minerals-are-leading-the-way"
+    },
+    {
+      "content_id": "eccfb5c57d544340",
+      "decision": "skipped",
+      "item_id": "c08271c58c262325",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "source published 2026-02-06, too old to report as news"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "usgs-mrp-news",
+      "title": "Value of U.S. mineral production rose last year, driven by precious metals prices",
+      "url": "https://www.usgs.gov/news/national-news-release/value-us-mineral-production-rose-last-year-driven-precious-metals-prices"
+    },
+    {
+      "content_id": "0a59c7f318c7299b",
+      "decision": "skipped",
+      "item_id": "1a0befe295479a0c",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "no publication date on the source page; recency cannot be verified"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "usgs-mrp-news",
+      "title": "Follow USGS Minerals News",
+      "url": "https://www.usgs.gov/news/minerals/feed"
+    },
+    {
+      "content_id": "76defe4b3295c7ae",
+      "decision": "skipped",
+      "item_id": "fe34467182eff122",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "no publication date on the source page; recency cannot be verified"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "usgs-mrp-news",
+      "title": "From Earth to Sky: How Minerals Create the Dazzling Colors of Independence Day Fireworks",
+      "url": "https://www.usgs.gov/news/featured-story/earth-sky-how-minerals-create-dazzling-colors-independence-day-fireworks"
+    },
+    {
+      "content_id": "b48828ef26e086b9",
+      "decision": "skipped",
+      "item_id": "1b2c400eb4da6221",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "source published 2025-11-06, too old to report as news"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "usgs-mrp-news",
+      "title": "USGS: Lithium in Carolinas Could Replace Imports for a Century or More",
+      "url": "https://www.usgs.gov/news/national-news-release/usgs-lithium-carolinas-could-replace-imports-a-century-or-more"
+    },
+    {
+      "content_id": "46188ba9797faa52",
+      "decision": "skipped",
+      "item_id": "4b633b5f95438326",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "source published 2026-04-28, too old to report as news"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "usgs-mrp-news",
+      "title": "Lithium in Eastern States Could Replace Imports for a Century or More",
+      "url": "https://www.usgs.gov/news/national-news-release/lithium-eastern-states-could-replace-imports-a-century-or-more"
+    },
+    {
+      "content_id": "dc74e2a477ab7be4",
+      "decision": "skipped",
+      "item_id": "c51dd518d64300bb",
+      "kind": "scholarship",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "opportunity not publishable yet: deadline not stated, status unverified"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "jobsacuk-phd-geology",
+      "title": "PhD Studentship - Digital Twinning for Post-Mining Environmental Transitions",
+      "url": "https://www.jobs.ac.uk/job/DTQ467/phd-studentship-digital-twinning-for-post-mining-environmental-transitions"
+    },
+    {
+      "content_id": "8998831e0ec43e0f",
+      "decision": "skipped",
+      "item_id": "7bb4236ecc2798c4",
+      "kind": "job",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "opportunity not publishable yet: deadline not stated, status unverified"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "lucky-cement-careers",
+      "title": "CA Trainee Karachi, Pakistan",
+      "url": "https://lucky-cement.com/en/careers/jobs/CAtrainee"
+    }
+  ],
+  "backend": "llama.cpp",
+  "candidates": 36,
+  "engine_peak_rss_mb": 68,
+  "errors": [],
+  "finished": "2026-12-21T15:48:48Z",
+  "items_found": 331,
+  "maintenance": {
+    "broken_source_links": [],
+    "closed": [],
+    "deadline_changes": [],
+    "duplicates": [],
+    "rechecked": 0,
+    "related_updated": 0,
+    "review_due": [],
+    "unreachable": []
+  },
+  "mode": "production",
+  "model_file": "Qwen3.5-2B-Q4_K_M.gguf",
+  "model_load_seconds": 2.0,
+  "model_server_peak_rss_mb": 2173,
+  "requests_made": 44,
+  "source_errors": {
+    "euraxess-jobs": "HTTP 403",
+    "hec-pakistan-scholarships": "ConnectTimeout (ConnectTimeout): ed by ConnectTimeoutError(<HTTPSConnection(host='www.hec.gov.pk', port=443) at 0x7f56f82c39b0>, 'Connection to www.hec.gov.pk timed out. (connect timeout=25)'))",
+    "ogdcl-careers": "HTTP 403"
+  },
+  "sources_failed": 3,
+  "sources_ok": 24,
+  "started": "2026-12-21T15:42:56Z"
+}
