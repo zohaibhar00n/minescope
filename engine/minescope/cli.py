@@ -81,6 +81,19 @@ def cmd_run(a) -> int:
         print((s.root / report).read_text(encoding="utf-8"))
     except OSError:
         pass
+    if a.dry_run:
+        # show dry-run drafts and their check results in the job log
+        for att in result.attempts:
+            if not att.decision.startswith("dry-run"):
+                continue
+            q = (s.root / "data" / "quality").rglob(f"{att.content_id}.json")
+            for qp in q:
+                qd = json.loads(qp.read_text())
+                print(f"\n===== DRY-RUN DRAFT {att.content_id}: {qd.get('title')} | score {qd.get('score')} | {qd.get('decision')}")
+                for c in qd.get("checks", []):
+                    print(f"  [{'ok' if c['passed'] else 'FAIL'}] {c['name']}: {str(c['detail'])[:160]}")
+                print("  source:", (qd.get("item") or {}).get("url"))
+                print(qd.get("draft_with_markers", "")[:6000])
     print(json.dumps({"report": report, "published": [x.path for x in result.attempts if x.decision == "published"],
                       "held": [x.content_id for x in result.attempts if x.decision == "held"],
                       "errors": result.errors}, indent=2))

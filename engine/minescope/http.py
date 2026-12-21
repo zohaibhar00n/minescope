@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import ipaddress
+import re
 import logging
 import socket
 import time
@@ -117,8 +118,14 @@ class Fetcher:
                             raise FetchError(f"response larger than {self.max_bytes} bytes: {url}")
                         chunks.append(chunk)
                     body = b"".join(chunks)
-                    enc = r.encoding or r.apparent_encoding or "utf-8"
-                    text = body.decode(enc, errors="replace")
+                    enc = r.encoding
+                    if not enc:
+                        m = re.search(rb'encoding=["\']([A-Za-z0-9_\-]+)["\']', body[:200]) or re.search(rb'charset=["\']?([A-Za-z0-9_\-]+)', body[:2000])
+                        enc = m.group(1).decode() if m else "utf-8"
+                    try:
+                        text = body.decode(enc, errors="replace")
+                    except LookupError:
+                        text = body.decode("utf-8", errors="replace")
                     page = Page(url=r.url, status=r.status_code, text=text,
                                 content_type=r.headers.get("Content-Type", ""), headers=dict(r.headers))
                     self.log.append({"url": url, "status": r.status_code})
@@ -132,7 +139,13 @@ class Fetcher:
                     break
                 time.sleep(3 * (attempt + 1))
         self.log.append({"url": url, "status": f"error: {type(err).__name__}"})
-        raise FetchError(f"{url}: {err}")
+        reason = type(err).__name__
+        txt = str(err)
+        for key in ("ProxyError", "SSLError", "ConnectTimeout", "ReadTimeout", "ConnectionError", "NameResolution", "403", "404", "429", "500"):
+            if key in txt:
+                reason += f" ({key})"
+                break
+        raise FetchError(f"{reason}: {txt[-160:]}")
 
     def check_link(self, url: str) -> int | str:
         """Return the HTTP status of a link (HEAD, then GET when HEAD is refused)."""

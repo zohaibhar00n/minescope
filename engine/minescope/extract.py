@@ -128,5 +128,13 @@ def parse_html(html: str, url: str) -> Document:
     text = "\n".join(text_blocks)
     if len(text) < 200:
         text = normalize_space(container.get_text(" ", strip=True))
+    if pub is None:
+        # many official pages show the date only as visible text near the top
+        from .facts import parse_dates
+        from .util import now_utc
+        head = text[:800]
+        ds = [d for d in parse_dates(head) if d <= now_utc().date()]
+        if ds:
+            pub = datetime(ds[0].year, ds[0].month, ds[0].day, 12, tzinfo=timezone.utc)
     return Document(url=url, title=normalize_space(title), text=text, published=pub, modified=mod,
                     canonical=canonical, links=links, description=description, site_name=site_name)

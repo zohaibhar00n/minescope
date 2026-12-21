@@ -160,6 +160,12 @@ def read_crossref(src: Source, fetcher: Fetcher, since: datetime) -> list[Item]:
     return items
 
 
+OPPORTUNITY_WORDS = re.compile(r"(scholarship|studentship|phd|doctoral|fellowship|bursary|award|grant|funded|funding|master|msc|"
+                               r"graduate|trainee|internship|intern|vacanc|position|job|career opportunit|recruit|programme|program)", re.I)
+NAV_WORDS = re.compile(r"^(contact|about|home|why study|who can apply|find a course|financial resources|news|events|faq|"
+                       r"apply now|learn more|read more|login|sign in)", re.I)
+
+
 def read_html_listing(src: Source, fetcher: Fetcher) -> list[Item]:
     page = fetcher.get(src.feed)
     if not page.ok:
@@ -178,6 +184,11 @@ def read_html_listing(src: Source, fetcher: Fetcher) -> list[Item]:
         if not pattern and host_of(url) != host_of(page.url):
             continue
         seen.add(url)
+        if NAV_WORDS.match(text):
+            continue
+        if src.category in ("scholarships", "careers") and not OPPORTUNITY_WORDS.search(text):
+            continue
+        text = re.sub(r"\s*(Learn more|Read more)$", "", text)
         if _matches_keywords(src, text):
             items.append(_item(src, text, url, None, ""))
     return items
