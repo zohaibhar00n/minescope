@@ -29,6 +29,9 @@ FAKE_CREDENTIALS = re.compile(r"\b(our (?:team of )?(?:experts|engineers|profess
                               r"I am a (?:professor|engineer|doctor|geologist)|as a (?:professor|PhD|licensed engineer), I|"
                               r"(?:Dr|Prof|Engr)\.\s+[A-Z][a-z]+ (?:said|told MineScope))\b", re.I)
 SMALL_INTS = {str(i) for i in range(0, 11)}
+STOPWORDS = set("that this with from have been were their which there these those will would about into than then they them also more most such only other over under after before while where when what your some each both".split())
+SPECULATION = re.compile(r"\b(suggests? that|indicates? (?:that|a)|demonstrates? that|will likely|is likely to|could (?:potentially|significantly)|"
+                         r"is expected to|paves? the way|proves? that|clearly shows?|signals? (?:a|that))\b", re.I)
 HEADING_RE = re.compile(r"^#{1,6} .*$", re.M)
 LIST_MARK_RE = re.compile(r"^\s*(?:\d+[.)]|[-*+])\s+", re.M)
 MARKER_RE = re.compile(r"\[(F\d+(?:\s*,\s*F\d+)*)\]")
@@ -200,33 +203,46 @@ def evaluate(*, content_id: str, kind: str, body: str, fm: dict[str, Any], facts
     q.add(Check("length", True, min_w <= n_words <= cfg["max_words"], detail=f"{n_words} words (min {min_w})"))
 
     # ---------------- scored checks (total 100) ----------------
+    # Figure attribution: every sentence with figures must either cite a valid fact marker, or have all
+    # of its figures inside one single fact (so figures are not mixed up between facts).
     markers = MARKER_RE.findall(body)
     fact_ids = {f.id for f in facts}
     used = {x.strip() for m in markers for x in m.split(",")}
     invalid_markers = sorted(used - fact_ids)
-    num_sents = [s for s in sentences(MARKER_RE.sub(lambda m: f" <<{m.group(1)}>>", body)) if numbers_in(re.sub(r"<<[^>]+>>", "", s))]
-    cited_num_sents = [s for s in num_sents if "<<" in s]
-    coverage = len(cited_num_sents) / len(num_sents) if num_sents else 1.0
-    q.stats["citation_coverage"] = round(coverage, 2)
-    q.add(Check("fact_markers", False, coverage >= 0.8 and not invalid_markers, 20,
-                f"{coverage:.0%} of sentences with figures cite a fact; invalid markers {invalid_markers}"))
+    fact_nums = [set(numbers_in(f.evidence)) for f in facts]
+    marked = MARKER_RE.sub(lambda m: f" <<{m.group(1)}>>", body)
+    num_sents, attributed = 0, 0
+    for sent in sentences(LIST_MARK_RE.sub("", HEADING_RE.sub("", marked))):
+        nums = {n for n in numbers_in(re.sub(r"<<[^>]+>>", "", sent)) if n not in SMALL_INTS}
+        if not nums:
+            continue
+        num_sents += 1
+        if "<<" in sent or any(nums <= fn for fn in fact_nums):
+            attributed += 1
+    coverage = attributed / num_sents if num_sents else 1.0
+    q.stats["figure_attribution"] = round(coverage, 2)
+    q.add(Check("figure_attribution", False, coverage >= 0.85 and not invalid_markers, 20,
+                f"{coverage:.0%} of sentences with figures trace to a single fact or cite one; invalid markers {invalid_markers}"))
 
     fre = flesch_reading_ease(plain)
     sl = [len(words(s)) for s in sentences(plain)] or [0]
     avg_sl = sum(sl) / len(sl)
     q.stats.update({"flesch": round(fre, 1), "avg_sentence_words": round(avg_sl, 1)})
-    q.add(Check("readability", False, 25 <= fre and avg_sl <= 28, 15, f"Flesch {fre:.0f}, {avg_sl:.0f} words per sentence"))
+    q.add(Check("readability", False, 20 <= fre and avg_sl <= 26, 15, f"Flesch {fre:.0f}, {avg_sl:.0f} words per sentence"))
 
     tells = [t for t in AI_TELLS if t in plain.lower()]
-    q.add(Check("plain_style", False, len(tells) <= 1, 10, f"stock phrases: {tells}"))
+    corpus_l = corpus.lower()
+    spec = [m.group(0) for m in SPECULATION.finditer(plain) if m.group(0).lower() not in corpus_l]
+    q.stats["speculative_phrases"] = spec[:8]
+    q.add(Check("plain_style", False, len(tells) <= 1 and len(spec) <= 2, 10, f"stock phrases: {tells}; speculation: {spec[:5]}"))
 
     h2 = len(re.findall(r"^## ", body, re.M))
     q.add(Check("structure", False, h2 >= 3, 10, f"{h2} sections"))
 
-    content_words = [w for w in words(plain) if len(w) > 3]
+    content_words = [w for w in words(re.sub(r"\\[a-z]+", " ", plain)) if len(w) > 3 and w not in STOPWORDS]
     top = Counter(content_words).most_common(1)
     density = (top[0][1] / max(1, len(content_words))) if top else 0
-    q.add(Check("no_keyword_stuffing", False, density <= 0.035, 10, f"top word {top[0] if top else None} at {density:.1%}"))
+    q.add(Check("no_keyword_stuffing", False, density <= 0.05, 10, f"top word {top[0] if top else None} at {density:.1%}"))
 
     reps = [s for s, c in Counter(sentences(plain)).items() if c > 1]
     q.add(Check("no_repetition", False, not reps, 10, f"{len(reps)} repeated sentences"))

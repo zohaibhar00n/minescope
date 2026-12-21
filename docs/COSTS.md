@@ -19,9 +19,9 @@ December 2026; providers change their terms, so check again before relying on th
 | Software | Licence | Notes |
 |---|---|---|
 | llama.cpp (`llama-server`) | MIT | Pinned to release `b13551` in the workflows |
-| Qwen3.5-4B (default model) | Apache 2.0 | Commercial use allowed; keep the licence notice. GGUF quantisation by bartowski, same licence. |
-| Gemma 4 E4B (fallback model) | Apache 2.0 | Commercial use allowed |
-| Qwen3.5-2B (small fallback) | Apache 2.0 | For speed if the 4B model is too slow |
+| Qwen3.5-2B (default model) | Apache 2.0 | Commercial use allowed; keep the licence notice. GGUF quantisation by Unsloth, same licence. |
+| Gemma 4 E4B (second choice) | Apache 2.0 | Commercial use allowed |
+| Qwen3.5-4B (third choice) | Apache 2.0 | GGUF quantisation by bartowski, same licence |
 | Astro, @astrojs/sitemap, @astrojs/rss | MIT | |
 | Pagefind (site search) | MIT | Runs at build time; no search service |
 | Inter and Source Serif 4 fonts (Fontsource) | SIL Open Font Licence | Self-hosted, no Google Fonts requests |
@@ -42,9 +42,10 @@ summarises, and does not copy text or images. The registry records each source's
 | Google AdSense | Free to join; Google keeps a share of ad revenue | Google accepts root domains and subdomains of platforms on the public suffix list, which includes `pages.dev`, but approval is not guaranteed. Google also reviews sites for automatically generated content, so expect a careful review. |
 | Affiliate programmes | Free to join | Terms differ by country; check each before adding links |
 
-## Model run time (to be confirmed by the benchmark)
+## Model run time (measured)
 
-On 4 CPU cores, published measurements of 2B-class models with llama.cpp show around 15 tokens per second
-for generation; a 4B model is expected to be roughly half that. A 900-word article is about 1,300 tokens, so
-one draft should take a few minutes and a full run well under the 150-minute cap. The benchmark workflow
-measures the real figures on the actual runner and writes them to `docs/benchmarks/`.
+The benchmark on GitHub's runner (docs/benchmarks/SUMMARY.md) measured the default model, Qwen3.5-2B, at
+20 tokens per second, about 71 seconds per article draft and 2.5 GB of memory. With the daily limit of 6
+drafting attempts, model time is under 10 minutes a day. A complete daily run, including downloads on a
+cache miss, source reading with polite delays and the site build, is expected to take 20 to 40 minutes,
+well inside the 150-minute cap.

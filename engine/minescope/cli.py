@@ -77,6 +77,10 @@ def cmd_run(a) -> int:
     finally:
         if backend is not None:
             backend.close()
+    try:
+        print((s.root / report).read_text(encoding="utf-8"))
+    except OSError:
+        pass
     print(json.dumps({"report": report, "published": [x.path for x in result.attempts if x.decision == "published"],
                       "held": [x.content_id for x in result.attempts if x.decision == "held"],
                       "errors": result.errors}, indent=2))

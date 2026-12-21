@@ -23,8 +23,8 @@ on:
       model:
         description: "Model id from config/engine.yaml"
         type: choice
-        options: [qwen3.5-4b-q4km, gemma-4-e4b-q4, qwen3.5-2b-q4km]
-        default: qwen3.5-4b-q4km
+        options: [qwen3.5-2b-q4km, gemma-4-e4b-q4, qwen3.5-4b-q4km]
+        default: qwen3.5-2b-q4km
       max_articles:
         description: "Upper limit on new articles (blank = config default)"
         type: string
@@ -69,10 +69,10 @@ jobs:
           ev = os.environ["EVENT"]; cron = os.environ.get("CRON", "")
           mode = os.environ.get("IN_MODE") or "production"
           backend = os.environ.get("IN_BACKEND") or "llama"
-          model = os.environ.get("IN_MODEL") or "qwen3.5-4b-q4km"
+          model = os.environ.get("IN_MODEL") or "qwen3.5-2b-q4km"
           mx = os.environ.get("IN_MAX") or ""
           if ev == "schedule":
-              mode, backend, model, mx = "production", "llama", "qwen3.5-4b-q4km", ""
+              mode, backend, model, mx = "production", "llama", "qwen3.5-2b-q4km", ""
           if not re.fullmatch(r"[a-z0-9.\-]+", model): raise SystemExit("bad model id")
           if mx and not mx.isdigit(): raise SystemExit("max_articles must be a number")
           skip = "false"
@@ -226,6 +226,8 @@ jobs:
           path: |
             data/dryrun/
             data/quality/
+            data/reports/
+            data/source_status.json
             /tmp/llama-server.log
           if-no-files-found: ignore
           retention-days: 30

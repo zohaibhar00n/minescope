@@ -26,8 +26,9 @@ enough on 4 CPU cores.
 | Phi-4-mini (3.8B) | MIT | about 2.5 GB | Older (February 2025); kept as a reserve option |
 
 Published CPU figures for llama.cpp on 4 cores (Q4_K_M): Qwen3.5-0.8B about 27 tokens/s and
-Qwen3.5-2B about 15 tokens/s for generation (tech-insider.org comparison, September 2026). 4B figures will
-come from our own benchmark.
+Qwen3.5-2B about 15 tokens/s for generation (tech-insider.org comparison, September 2026). Our own
+benchmark on the GitHub runner measured Qwen3.5-2B at 20 tokens/s; see docs/benchmarks/SUMMARY.md for all
+three models and the reasons Qwen3.5-2B became the default.
 
 Larger models (8B and up) were ruled out: they fit in memory but would take 15 to 30 minutes per article on
 4 cores and leave little margin in the daily time budget.

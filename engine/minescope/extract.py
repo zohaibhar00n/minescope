@@ -3,6 +3,18 @@ from __future__ import annotations
 
 import json
 import re
+import warnings
+
+from bs4 import XMLParsedAsHTMLWarning
+from dateutil import tz as _tz
+
+warnings.filterwarnings("ignore", category=XMLParsedAsHTMLWarning)
+TZINFOS = {"EST": _tz.gettz("America/New_York"), "EDT": _tz.gettz("America/New_York"),
+           "CST": _tz.gettz("America/Chicago"), "CDT": _tz.gettz("America/Chicago"),
+           "MST": _tz.gettz("America/Denver"), "MDT": _tz.gettz("America/Denver"),
+           "PST": _tz.gettz("America/Los_Angeles"), "PDT": _tz.gettz("America/Los_Angeles"),
+           "BST": _tz.gettz("Europe/London"), "CET": _tz.gettz("Europe/Paris"), "CEST": _tz.gettz("Europe/Paris"),
+           "AEST": _tz.gettz("Australia/Sydney"), "AEDT": _tz.gettz("Australia/Sydney"), "PKT": _tz.gettz("Asia/Karachi")}
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from urllib.parse import urljoin
@@ -33,7 +45,7 @@ def _parse_dt(value: str | None) -> datetime | None:
     if not value:
         return None
     try:
-        dt = dateparser.parse(value, fuzzy=False)
+        dt = dateparser.parse(value, fuzzy=False, tzinfos=TZINFOS)
     except (ValueError, OverflowError, TypeError):
         return None
     if dt is None:

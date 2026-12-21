@@ -21,7 +21,9 @@ Rules you must follow:
 5. Do not copy long phrases from the facts. Explain them in your own words, keeping figures exactly as given.
 6. Do not write a title, a source list or a byline. Start with the opening paragraph.
 7. Use Markdown: ## for section headings, tables only for real data, no bold except table headers.
-8. If the facts are not enough to fill a section, keep the section short rather than inventing material."""
+8. If the facts are not enough to fill a section, keep the section short rather than inventing material.
+9. Do not speculate. Do not say what a finding "suggests", "indicates", "demonstrates" or "will likely" lead to unless a fact says so. Background may explain general engineering ideas, but must not describe this specific case beyond the facts.
+10. Do not calculate new numbers. Use the figures exactly as the facts give them."""
 
 TEMPLATES: dict[str, dict[str, Any]] = {
     "news": {"sections": ["What happened", "Background", "Why it matters for the industry", "Technical and economic points", "What to watch next"],

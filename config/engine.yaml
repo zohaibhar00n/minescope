@@ -19,23 +19,24 @@ relevance_keywords:
   medium: [battery, metals, resource, refinery, refining, smelter, processing, geology, geotechnical, rock mechanics, quarry, cement, scholarship, phd, studentship, graduate, trainee, internship, fellowship]
 
 model:
-  # The daily run uses the first model whose file is available. Benchmark results are in docs/benchmarks/.
+  # The first candidate is the default for scheduled runs. Benchmark results and the reasons for the order
+  # are in docs/benchmarks/SUMMARY.md.
   candidates:
-    - id: qwen3.5-4b-q4km
-      repo: bartowski/Qwen_Qwen3.5-4B-GGUF
-      file: Qwen_Qwen3.5-4B-Q4_K_M.gguf
-      licence: Apache-2.0
-      licence_url: https://huggingface.co/Qwen/Qwen3.5-4B
-    - id: gemma-4-e4b-q4
-      repo: ggml-org/gemma-4-E4B-it-GGUF
-      file: gemma-4-E4B-it-Q4_0.gguf
-      licence: Apache-2.0
-      licence_url: https://huggingface.co/google/gemma-4-E4B-it
     - id: qwen3.5-2b-q4km
       repo: unsloth/Qwen3.5-2B-GGUF
       file: Qwen3.5-2B-Q4_K_M.gguf
       licence: Apache-2.0
       licence_url: https://huggingface.co/Qwen/Qwen3.5-2B
+    - id: gemma-4-e4b-q4
+      repo: ggml-org/gemma-4-E4B-it-GGUF
+      file: gemma-4-E4B-it-Q4_0.gguf
+      licence: Apache-2.0
+      licence_url: https://huggingface.co/google/gemma-4-E4B-it
+    - id: qwen3.5-4b-q4km
+      repo: bartowski/Qwen_Qwen3.5-4B-GGUF
+      file: Qwen_Qwen3.5-4B-Q4_K_M.gguf
+      licence: Apache-2.0
+      licence_url: https://huggingface.co/Qwen/Qwen3.5-4B
   context_size: 8192
   threads: 4
   temperature: 0.4
@@ -46,7 +47,7 @@ quality:
   publish_threshold: 85
   max_source_ngram_overlap: 0.12     # share of 8-word sequences copied from any source
   max_similarity_existing: 0.45      # Jaccard on 5-word shingles vs published articles
-  min_words: { news: 450, scholarship: 400, job: 300, research: 350, guide: 700, career: 500, explainer: 500 }
+  min_words: { news: 300, scholarship: 280, job: 220, research: 250, guide: 350, career: 350, explainer: 300 }
   max_words: 1800
   title_length: [25, 95]
   description_length: [80, 165]
