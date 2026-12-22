@@ -1,1 +1,54 @@
-{}
+{
+  "0a76240c63abf317": {
+    "category": "critical-minerals",
+    "items": [
+      "189a4aeb494f6fed"
+    ],
+    "path": "content/articles/2026/australia-s-first-rare-earth-assessment-maps-future-opportunities.md",
+    "published": "2026-12-22T09:09:36Z",
+    "slug": "australia-s-first-rare-earth-assessment-maps-future-opportunities",
+    "sources": [
+      "https://www.ga.gov.au/news/australias-first-national-rare-earth-assessment-maps-future-opportunities"
+    ],
+    "test": false,
+    "title": "Australia's First Rare Earth Assessment Maps Future Opportunities",
+    "type": "news"
+  },
+  "d86b220723b3da75": {
+    "category": "research",
+    "items": [
+      "b41b44b39af399e2",
+      "f7753145dc8d2487",
+      "2bd655ea7583a2ba",
+      "162e6b0a5d0f3235",
+      "473891f180e94ceb",
+      "bba58fb1a1b34638",
+      "5172c93dfb617af3",
+      "6f33921268b532c8",
+      "7f0fe49280649a41",
+      "97d97450f0a6e2bd",
+      "f906253943408794",
+      "bec53dc9166d75d0"
+    ],
+    "path": "content/articles/2026/mining-and-mineral-processing-research-roundup-22-december-2026.md",
+    "published": "2026-12-22T09:08:08Z",
+    "slug": "mining-and-mineral-processing-research-roundup-22-december-2026",
+    "sources": [
+      "https://doi.org/10.1016/j.mineng.2026.111172",
+      "https://doi.org/10.1016/j.hydromet.2026.107019",
+      "https://doi.org/10.1016/j.hydromet.2026.107020",
+      "https://doi.org/10.1016/j.hydromet.2026.106997",
+      "https://doi.org/10.1016/j.hydromet.2026.106988",
+      "https://doi.org/10.1016/j.ijrmms.2026.106809",
+      "https://doi.org/10.1016/j.mineng.2026.111132",
+      "https://doi.org/10.1016/j.mineng.2026.111131",
+      "https://doi.org/10.1016/j.mineng.2026.111151",
+      "https://doi.org/10.1016/j.mineng.2026.111133",
+      "https://doi.org/10.1016/j.mineng.2026.111148",
+      "https://doi.org/10.1016/j.mineng.2026.111144"
+    ],
+    "test": false,
+    "title": "Mining and mineral processing research roundup, 22 December 2026",
+    "type": "research"
+  }
+}

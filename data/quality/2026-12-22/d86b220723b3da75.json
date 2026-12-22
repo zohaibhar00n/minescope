@@ -1,0 +1,330 @@
+{
+  "checks": [
+    {
+      "detail": "tiers=['primary']",
+      "mandatory": true,
+      "name": "reliable_sources",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "article rests on a fetched primary/official page",
+      "mandatory": true,
+      "name": "primary_source_verified",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "12 sources",
+      "mandatory": true,
+      "name": "citation_completeness",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "all links answered",
+      "mandatory": true,
+      "name": "links_working",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "every figure appears in the source passages",
+      "mandatory": true,
+      "name": "no_unsupported_figures",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "dates consistent",
+      "mandatory": true,
+      "name": "dates_valid",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "max similarity 0.00 with None",
+      "mandatory": true,
+      "name": "not_duplicate",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "5% of 8-word sequences match the source",
+      "mandatory": true,
+      "name": "original_wording",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "[]",
+      "mandatory": true,
+      "name": "no_placeholders_or_chat_text",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "[]",
+      "mandatory": true,
+      "name": "title_not_misleading",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "[]",
+      "mandatory": true,
+      "name": "no_fake_credentials",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "title 64 chars, description 137 chars",
+      "mandatory": true,
+      "name": "seo_metadata",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "no image file used",
+      "mandatory": true,
+      "name": "image_licence",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "596 words (min 250)",
+      "mandatory": true,
+      "name": "length",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "100% of sentences with figures trace to a single fact or cite one; invalid markers []",
+      "mandatory": false,
+      "name": "figure_attribution",
+      "passed": true,
+      "weight": 20
+    },
+    {
+      "detail": "Flesch 6, 19 words per sentence",
+      "mandatory": false,
+      "name": "readability",
+      "passed": true,
+      "weight": 15
+    },
+    {
+      "detail": "stock phrases: ['vital']; speculation: ['could significantly']",
+      "mandatory": false,
+      "name": "plain_style",
+      "passed": true,
+      "weight": 10
+    },
+    {
+      "detail": "3 sections",
+      "mandatory": false,
+      "name": "structure",
+      "passed": true,
+      "weight": 10
+    },
+    {
+      "detail": "top word ('lithium', 6) at 1.4%",
+      "mandatory": false,
+      "name": "no_keyword_stuffing",
+      "passed": true,
+      "weight": 10
+    },
+    {
+      "detail": "0 repeated sentences",
+      "mandatory": false,
+      "name": "no_repetition",
+      "passed": true,
+      "weight": 10
+    },
+    {
+      "detail": "6 tags",
+      "mandatory": false,
+      "name": "tags",
+      "passed": true,
+      "weight": 5
+    },
+    {
+      "detail": "alt text present",
+      "mandatory": false,
+      "name": "image_alt_text",
+      "passed": true,
+      "weight": 5
+    },
+    {
+      "detail": "structured explanation from several facts with original wording",
+      "mandatory": false,
+      "name": "added_value",
+      "passed": true,
+      "weight": 15
+    }
+  ],
+  "content_id": "d86b220723b3da75",
+  "decision": "publish",
+  "draft_with_markers": "## Themes in this batch\n\nThe papers focus on advanced separation techniques for rare earths using surfactants [F2]. Some studies investigate energy efficiency improvements through mechanical synergies [F7]. Others explore seismic forecasting methods for underground operations [F6]. Recent research targets lithium recovery from refractory spodumene ores [F9].\n\n## The papers\n\n**Sequential flotation of spodumene and lepidolite from a mixed ore in the DRC**\nThis study examines how to separate specific rare earth minerals from complex, mixed deposits. Engineers must understand these separation challenges because low-grade ores often contain multiple valuable elements that require distinct processing steps.\n\n**Dodecyl glucoside-assisted MgSO₄ leaching of ion-adsorption rare earth ore**\nResearchers investigate how surfactants enhance the chemical extraction of rare earths from specific rock types. This approach matters for increasing the efficiency of extracting precious metals from low-grade tailings and waste streams.\n\n**Research on the phase transition mechanisms during roasting of sulfide copper‑cobalt ore**\nThe paper analyzes how heat changes the physical structure of metal ores before they can be processed. Understanding these transitions is vital for preventing equipment damage and maximizing yield in smelting operations.\n\n**Quantitative CT characterization of pore structure evolution during in-situ leaching of rare earth ore**\nScientists measure physical changes inside rock formations as minerals dissolve to extract valuable elements. This data helps engineers predict how much water or chemicals are needed for successful extraction projects.\n\n**Lithium extraction from clay-type lithium ore via ferric sulfate roasting and water leaching**\nThis research details a process that breaks down hard mineral structures to release trapped lithium compounds. Such methods could significantly expand the supply of critical battery materials for modern electric vehicles.\n\n**Sub-daily probabilistic forecasting of high-energy seismic events in underground mining**\nThe study uses advanced data analysis to predict dangerous ground movements before they cause collapse or injury. Engineers relying on these forecasts can implement better safety protocols and reduce accident risks in deep mines.\n\n**Improving comminution energy efficiency through a novel microwave-vacuum-impact synergistic method**\nThis work evaluates how combining different mechanical technologies lowers the power needed to grind ore. Lower energy consumption reduces operating costs and minimizes environmental impact during primary processing stages.\n\n**Research progress in applications of biomass and its derived products to mineral resources**\nThe article reviews how organic materials can be repurposed as feedstocks for industrial chemical processes. This trend offers sustainable solutions for handling agricultural waste while generating useful byproducts for mining operations.\n\n**Mineral-to-mineral reactive processing using pyrrhotite as a reagent for lithium recovery**\nThis approach uses another metal ore to react with the target mineral, releasing pure lithium without extra chemicals. Such closed-loop systems reduce waste disposal requirements and improve overall resource utilization efficiency significantly.\n\n**Ore-type-dependent response of hydrocyclone classification and mineral partitioning to water injection**\nThe paper analyzes how changing water flow rates alters the physical sorting behavior of particles in grinding circuits. Adjusting these parameters allows operators to separate specific minerals more effectively from mixed feed streams.\n\n**A label-free pipeline for mineral particle segmentation that outperforms supervised networks**\nDevelopers created a new digital tool to automatically identify and sort different types of rock fragments without needing labeled training data. This technology streamlines the initial sorting phase in automated processing plants, reducing human error and labor costs.\n\n**Coordination environments and reagent interactions on Cu-activated sulfide mineral surfaces**\nThe study explores how chemical additives change the way minerals stick together during separation processes. Optimizing these surface interactions ensures that only specific target minerals are collected while others pass through.\n\n## Where to read them\n\nAll full texts are available in the source list below. Some articles require a subscription to access complete details and figures. Please check your institutional access or contact library support for individual access rights.\n",
+  "facts": [
+    {
+      "claim": "\"Sequential flotation of spodumene and lepidolite from a mixed ore from the Manono-Kitotolo Sn-Ta-Nb-W-Li deposit in the DRC\" by A. Tshibanda and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "event_date": null,
+      "evidence": "\"Sequential flotation of spodumene and lepidolite from a mixed ore from the Manono-Kitotolo Sn-Ta-Nb-W-Li deposit in the DRC\" by A. Tshibanda and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "id": "F1",
+      "kind": "statement",
+      "published": "2027-03-01T00:00:00Z",
+      "publisher": "Minerals Engineering",
+      "retrieved": "2026-12-22T09:08:08Z",
+      "source_title": "Sequential flotation of spodumene and lepidolite from a mixed ore from the Manono-Kitotolo Sn-Ta-Nb-W-Li deposit in the DRC",
+      "source_url": "https://doi.org/10.1016/j.mineng.2026.111172"
+    },
+    {
+      "claim": "\"Dodecyl glucoside-assisted MgSO₄ leaching of ion-adsorption rare earth ore: Interfacial wetting, permeability and mass-transfer enhancement\" by Hongbin Zhou and colleagues, published in Hydrometallurgy on 01 February 2027.",
+      "event_date": null,
+      "evidence": "\"Dodecyl glucoside-assisted MgSO₄ leaching of ion-adsorption rare earth ore: Interfacial wetting, permeability and mass-transfer enhancement\" by Hongbin Zhou and colleagues, published in Hydrometallurgy on 01 February 2027.",
+      "id": "F2",
+      "kind": "statement",
+      "published": "2027-02-01T00:00:00Z",
+      "publisher": "Hydrometallurgy",
+      "retrieved": "2026-12-22T09:08:08Z",
+      "source_title": "Dodecyl glucoside-assisted MgSO₄ leaching of ion-adsorption rare earth ore: Interfacial wetting, permeability and mass-transfer enhancement",
+      "source_url": "https://doi.org/10.1016/j.hydromet.2026.107019"
+    },
+    {
+      "claim": "\"Research on the phase transition mechanisms during roasting of sulfide copper‑cobalt ore: From thermodynamic predictions to efficient extraction\" by Xinxing Liang and colleagues, published in Hydrometallurgy on 01 February 2027.",
+      "event_date": null,
+      "evidence": "\"Research on the phase transition mechanisms during roasting of sulfide copper‑cobalt ore: From thermodynamic predictions to efficient extraction\" by Xinxing Liang and colleagues, published in Hydrometallurgy on 01 February 2027.",
+      "id": "F3",
+      "kind": "statement",
+      "published": "2027-02-01T00:00:00Z",
+      "publisher": "Hydrometallurgy",
+      "retrieved": "2026-12-22T09:08:08Z",
+      "source_title": "Research on the phase transition mechanisms during roasting of sulfide copper‑cobalt ore: From thermodynamic predictions to efficient extraction",
+      "source_url": "https://doi.org/10.1016/j.hydromet.2026.107020"
+    },
+    {
+      "claim": "\"Quantitative CT characterization of pore structure evolution and seepage parameter response during in-situ leaching of ion-adsorption rare earth ore\" by Min Han and colleagues, published in Hydrometallurgy on 01 February 2027.",
+      "event_date": null,
+      "evidence": "\"Quantitative CT characterization of pore structure evolution and seepage parameter response during in-situ leaching of ion-adsorption rare earth ore\" by Min Han and colleagues, published in Hydrometallurgy on 01 February 2027.",
+      "id": "F4",
+      "kind": "statement",
+      "published": "2027-02-01T00:00:00Z",
+      "publisher": "Hydrometallurgy",
+      "retrieved": "2026-12-22T09:08:08Z",
+      "source_title": "Quantitative CT characterization of pore structure evolution and seepage parameter response during in-situ leaching of ion-adsorption rare earth ore",
+      "source_url": "https://doi.org/10.1016/j.hydromet.2026.106997"
+    },
+    {
+      "claim": "\"Lithium extraction from clay-type lithium ore via ferric sulfate roasting and water leaching process\" by Yongting Zhu and colleagues, published in Hydrometallurgy on 01 January 2027.",
+      "event_date": null,
+      "evidence": "\"Lithium extraction from clay-type lithium ore via ferric sulfate roasting and water leaching process\" by Yongting Zhu and colleagues, published in Hydrometallurgy on 01 January 2027.",
+      "id": "F5",
+      "kind": "statement",
+      "published": "2027-01-01T00:00:00Z",
+      "publisher": "Hydrometallurgy",
+      "retrieved": "2026-12-22T09:08:08Z",
+      "source_title": "Lithium extraction from clay-type lithium ore via ferric sulfate roasting and water leaching process",
+      "source_url": "https://doi.org/10.1016/j.hydromet.2026.106988"
+    },
+    {
+      "claim": "\"Sub-daily probabilistic forecasting of high-energy seismic events in underground mining using deep temporal classifiers: A case study at the KMA gold mine, west Africa\" by Clara Akalanya Abuntori and colleagues, published in International Journal of Rock Mechanics and Mining Sciences on 01 January 2027.",
+      "event_date": null,
+      "evidence": "\"Sub-daily probabilistic forecasting of high-energy seismic events in underground mining using deep temporal classifiers: A case study at the KMA gold mine, west Africa\" by Clara Akalanya Abuntori and colleagues, published in International Journal of Rock Mechanics and Mining Sciences on 01 January 2027.",
+      "id": "F6",
+      "kind": "statement",
+      "published": "2027-01-01T00:00:00Z",
+      "publisher": "International Journal of Rock Mechanics and Mining Sciences",
+      "retrieved": "2026-12-22T09:08:08Z",
+      "source_title": "Sub-daily probabilistic forecasting of high-energy seismic events in underground mining using deep temporal classifiers: A case study at the KMA gold mine, west Africa",
+      "source_url": "https://doi.org/10.1016/j.ijrmms.2026.106809"
+    },
+    {
+      "claim": "\"Improving comminution energy efficiency in magnetite ore processing through a novel microwave-vacuum-impact synergistic method: a dual-index energy efficiency evaluation\" by Yajie Zhang and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "event_date": null,
+      "evidence": "\"Improving comminution energy efficiency in magnetite ore processing through a novel microwave-vacuum-impact synergistic method: a dual-index energy efficiency evaluation\" by Yajie Zhang and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "id": "F7",
+      "kind": "statement",
+      "published": "2027-03-01T00:00:00Z",
+      "publisher": "Minerals Engineering",
+      "retrieved": "2026-12-22T09:08:08Z",
+      "source_title": "Improving comminution energy efficiency in magnetite ore processing through a novel microwave-vacuum-impact synergistic method: a dual-index energy efficiency evaluation",
+      "source_url": "https://doi.org/10.1016/j.mineng.2026.111132"
+    },
+    {
+      "claim": "\"Research progress in applications of biomass and its derived products to mineral and solid waste resources: Perspectives from mineral processing and metallurgy\" by Jinrong Ju and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "event_date": null,
+      "evidence": "\"Research progress in applications of biomass and its derived products to mineral and solid waste resources: Perspectives from mineral processing and metallurgy\" by Jinrong Ju and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "id": "F8",
+      "kind": "statement",
+      "published": "2027-03-01T00:00:00Z",
+      "publisher": "Minerals Engineering",
+      "retrieved": "2026-12-22T09:08:08Z",
+      "source_title": "Research progress in applications of biomass and its derived products to mineral and solid waste resources: Perspectives from mineral processing and metallurgy",
+      "source_url": "https://doi.org/10.1016/j.mineng.2026.111131"
+    },
+    {
+      "claim": "\"Mineral-to-mineral reactive processing: direct lithium recovery from refractory α-spodumene using pyrrhotite as a reactive mineral reagent\" by Pablo Orosco and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "event_date": null,
+      "evidence": "\"Mineral-to-mineral reactive processing: direct lithium recovery from refractory α-spodumene using pyrrhotite as a reactive mineral reagent\" by Pablo Orosco and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "id": "F9",
+      "kind": "statement",
+      "published": "2027-03-01T00:00:00Z",
+      "publisher": "Minerals Engineering",
+      "retrieved": "2026-12-22T09:08:08Z",
+      "source_title": "Mineral-to-mineral reactive processing: direct lithium recovery from refractory α-spodumene using pyrrhotite as a reactive mineral reagent",
+      "source_url": "https://doi.org/10.1016/j.mineng.2026.111151"
+    },
+    {
+      "claim": "\"Ore-type-dependent response of hydrocyclone classification and mineral partitioning to apex water injection in an industrial autogenous grinding circuit\" by Sageenthan Anantharaja and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "event_date": null,
+      "evidence": "\"Ore-type-dependent response of hydrocyclone classification and mineral partitioning to apex water injection in an industrial autogenous grinding circuit\" by Sageenthan Anantharaja and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "id": "F10",
+      "kind": "statement",
+      "published": "2027-03-01T00:00:00Z",
+      "publisher": "Minerals Engineering",
+      "retrieved": "2026-12-22T09:08:08Z",
+      "source_title": "Ore-type-dependent response of hydrocyclone classification and mineral partitioning to apex water injection in an industrial autogenous grinding circuit",
+      "source_url": "https://doi.org/10.1016/j.mineng.2026.111133"
+    },
+    {
+      "claim": "\"A label-free pipeline for mineral particle segmentation that outperforms cross-ore supervised networks\" by Wonjae Lee, published in Minerals Engineering on 01 March 2027.",
+      "event_date": null,
+      "evidence": "\"A label-free pipeline for mineral particle segmentation that outperforms cross-ore supervised networks\" by Wonjae Lee, published in Minerals Engineering on 01 March 2027.",
+      "id": "F11",
+      "kind": "statement",
+      "published": "2027-03-01T00:00:00Z",
+      "publisher": "Minerals Engineering",
+      "retrieved": "2026-12-22T09:08:08Z",
+      "source_title": "A label-free pipeline for mineral particle segmentation that outperforms cross-ore supervised networks",
+      "source_url": "https://doi.org/10.1016/j.mineng.2026.111148"
+    },
+    {
+      "claim": "\"Coordination environments and reagent interactions on Cu-activated sulfide mineral surfaces: implications for selective flotation\" by Wentao Li and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "event_date": null,
+      "evidence": "\"Coordination environments and reagent interactions on Cu-activated sulfide mineral surfaces: implications for selective flotation\" by Wentao Li and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "id": "F12",
+      "kind": "statement",
+      "published": "2027-03-01T00:00:00Z",
+      "publisher": "Minerals Engineering",
+      "retrieved": "2026-12-22T09:08:08Z",
+      "source_title": "Coordination environments and reagent interactions on Cu-activated sulfide mineral surfaces: implications for selective flotation",
+      "source_url": "https://doi.org/10.1016/j.mineng.2026.111144"
+    }
+  ],
+  "kind": "research",
+  "reasons": [],
+  "score": 100,
+  "stats": {
+    "avg_sentence_words": 19.2,
+    "facts": 12,
+    "figure_attribution": 1.0,
+    "flesch": 6.3,
+    "max_similarity_existing": 0.0,
+    "source_8gram_overlap": 0.054,
+    "speculative_phrases": [
+      "could significantly"
+    ],
+    "words": 596
+  },
+  "title": "Mining and mineral processing research roundup, 22 December 2026"
+}

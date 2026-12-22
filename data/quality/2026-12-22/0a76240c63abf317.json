@@ -1,0 +1,362 @@
+{
+  "checks": [
+    {
+      "detail": "tiers=['primary']",
+      "mandatory": true,
+      "name": "reliable_sources",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "article rests on a fetched primary/official page",
+      "mandatory": true,
+      "name": "primary_source_verified",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "1 sources",
+      "mandatory": true,
+      "name": "citation_completeness",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "all links answered",
+      "mandatory": true,
+      "name": "links_working",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "every figure appears in the source passages",
+      "mandatory": true,
+      "name": "no_unsupported_figures",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "dates consistent",
+      "mandatory": true,
+      "name": "dates_valid",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "max similarity 0.00 with None",
+      "mandatory": true,
+      "name": "not_duplicate",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "2% of 8-word sequences match the source",
+      "mandatory": true,
+      "name": "original_wording",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "[]",
+      "mandatory": true,
+      "name": "no_placeholders_or_chat_text",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "[]",
+      "mandatory": true,
+      "name": "title_not_misleading",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "[]",
+      "mandatory": true,
+      "name": "no_fake_credentials",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "title 65 chars, description 122 chars",
+      "mandatory": true,
+      "name": "seo_metadata",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "no image file used",
+      "mandatory": true,
+      "name": "image_licence",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "433 words (min 300)",
+      "mandatory": true,
+      "name": "length",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "100% of sentences with figures trace to a single fact or cite one; invalid markers []",
+      "mandatory": false,
+      "name": "figure_attribution",
+      "passed": true,
+      "weight": 20
+    },
+    {
+      "detail": "Flesch 9, 10 words per sentence",
+      "mandatory": false,
+      "name": "readability",
+      "passed": false,
+      "weight": 15
+    },
+    {
+      "detail": "stock phrases: []; speculation: []",
+      "mandatory": false,
+      "name": "plain_style",
+      "passed": true,
+      "weight": 10
+    },
+    {
+      "detail": "5 sections",
+      "mandatory": false,
+      "name": "structure",
+      "passed": true,
+      "weight": 10
+    },
+    {
+      "detail": "top word ('assessment', 10) at 3.3%",
+      "mandatory": false,
+      "name": "no_keyword_stuffing",
+      "passed": true,
+      "weight": 10
+    },
+    {
+      "detail": "0 repeated sentences",
+      "mandatory": false,
+      "name": "no_repetition",
+      "passed": true,
+      "weight": 10
+    },
+    {
+      "detail": "4 tags",
+      "mandatory": false,
+      "name": "tags",
+      "passed": true,
+      "weight": 5
+    },
+    {
+      "detail": "alt text present",
+      "mandatory": false,
+      "name": "image_alt_text",
+      "passed": true,
+      "weight": 5
+    },
+    {
+      "detail": "structured explanation from several facts with original wording",
+      "mandatory": false,
+      "name": "added_value",
+      "passed": true,
+      "weight": 15
+    }
+  ],
+  "content_id": "0a76240c63abf317",
+  "decision": "publish",
+  "draft_with_markers": "Australia has launched a new national assessment of rare earth elements [F3]. This initiative identifies 16 prospective regions for future exploration [F7]. The map covers clay-hosted, unconformity-related, carbonatite-related, and heavy mineral sands systems [F13].\n\n## What happened\nGeoscience Australia released the first national rare earth assessment in December 2026 [F2]. The publication details 16 prospective regions across the nation [F7]. It combines information on known deposits with exploration potential [F5]. This marks a significant step forward for mineral development [F3].\n\n## Background\nAustralia is advancing its critical minerals strategy through this initiative [F4]. The assessment aligns with the Resourcing Australia's Prosperity program [F4]. Geoscience Australia has released the map to support future planning [F10]. This represents the start of a broader national mineral assessment series [F11].\n\nThe assessment brings together national information on exploration potential and known deposits [F5]. It also covers processing facilities and opportunities for value-added recovery [F8]. Together, this provides a clearer view of Australia's rare earth element opportunities [F9]. The map highlights areas warranting further investigation [F7].\n\n## Why it matters for the industry\nRare earth elements are critical minerals used in clean energy technologies [F6]. They support advanced manufacturing and communications industries [F6]. These materials also play a key role in defence applications [F6]. The assessment helps investors identify promising exploration zones [F9]. Governments can use the data to shape resource development policies [F10].\n\nThe map identifies 16 prospective regions for rare earth element exploration [F7]. It highlights known deposits by their current development stage [F8]. Investors can see where new discoveries and future supply may occur [F9]. This provides an evidence base for decision-making processes [F10].\n\n## Technical and economic points\nThe assessment uses multi-criteria mineral potential assessments to identify priority regions [F13]. It integrates information on clay-hosted, unconformity-related, carbonatite-related, and heavy mineral sands systems [F13]. The map shows 16 priority regions identified through these complex assessments [F13].\n\nIntegrated rare earth element prospectivity covers the entire Australian territory [F14]. The assessment considers various geological settings and mineral systems [F14]. It provides a comprehensive view of Australia's rare earth element opportunities [F9]. This approach improves national understanding of minerals on Critical Minerals List [F11].\n\nThe map also highlights known rare earth element occurrences [F14]. It details deposits by their progress towards development [F8]. Information includes the location and operational status of these facilities [F8]. Opportunities for remining and value-added processing are clearly defined [F14].\n\n## What to watch next\nMineral explorers will use this assessment to plan future field operations [F9]. Investors can leverage the data for resource development decisions [F3]. Governments may utilize the evidence base for policy formulation [F10]. Future supply opportunities depend on accurate regional identification [F9]. The program aims to improve Australia's understanding of minerals [F11].\n\nThis assessment is part of a larger national mineral strategy [F4]. It supports long-term economic development through better resource management [F12]. International partners benefit from the improved evidence base for supply chains [F12]. Continued monitoring will track progress in exploration and investment activities [F9].\n",
+  "facts": [
+    {
+      "claim": "Australia’s first national rare earth assessment maps future opportunities",
+      "event_date": null,
+      "evidence": "Australia’s first national rare earth assessment maps future opportunities",
+      "id": "F1",
+      "kind": "statement",
+      "published": "2026-12-09T04:54:41Z",
+      "publisher": "Geoscience Australia",
+      "retrieved": "2026-12-22T09:09:36Z",
+      "source_title": "Australia’s first national rare earth assessment maps future opportunities",
+      "source_url": "https://www.ga.gov.au/news/australias-first-national-rare-earth-assessment-maps-future-opportunities"
+    },
+    {
+      "claim": "Page last updated: 9 December 2026",
+      "event_date": "2026-12-09",
+      "evidence": "Page last updated: 9 December 2026",
+      "id": "F2",
+      "kind": "date",
+      "published": "2026-12-09T04:54:41Z",
+      "publisher": "Geoscience Australia",
+      "retrieved": "2026-12-22T09:09:36Z",
+      "source_title": "Australia’s first national rare earth assessment maps future opportunities",
+      "source_url": "https://www.ga.gov.au/news/australias-first-national-rare-earth-assessment-maps-future-opportunities"
+    },
+    {
+      "claim": "Geoscience Australia has released a new national assessment identifying 16 prospective regions for rare earth element exploration, providing valuable evidence to inform future exploration, investment and resource development.",
+      "event_date": null,
+      "evidence": "Geoscience Australia has released a new national assessment identifying 16 prospective regions for rare earth element exploration, providing valuable evidence to inform future exploration, investment and resource development.",
+      "id": "F3",
+      "kind": "statement",
+      "published": "2026-12-09T04:54:41Z",
+      "publisher": "Geoscience Australia",
+      "retrieved": "2026-12-22T09:09:36Z",
+      "source_title": "Australia’s first national rare earth assessment maps future opportunities",
+      "source_url": "https://www.ga.gov.au/news/australias-first-national-rare-earth-assessment-maps-future-opportunities"
+    },
+    {
+      "claim": "Australia’s Mineral Opportunities Series: Rare Earth Elements Assessment is the first of 36 national mineral assessments being delivered under the Australian Government’s Resourcing Australia’s Prosperity initiative.",
+      "event_date": null,
+      "evidence": "Australia’s Mineral Opportunities Series: Rare Earth Elements Assessment is the first of 36 national mineral assessments being delivered under the Australian Government’s Resourcing Australia’s Prosperity initiative.",
+      "id": "F4",
+      "kind": "figure",
+      "published": "2026-12-09T04:54:41Z",
+      "publisher": "Geoscience Australia",
+      "retrieved": "2026-12-22T09:09:36Z",
+      "source_title": "Australia’s first national rare earth assessment maps future opportunities",
+      "source_url": "https://www.ga.gov.au/news/australias-first-national-rare-earth-assessment-maps-future-opportunities"
+    },
+    {
+      "claim": "The assessment brings together national information on exploration potential, known deposits, processing facilities and opportunities to recover rare earth elements from previously mined materials.",
+      "event_date": null,
+      "evidence": "The assessment brings together national information on exploration potential, known deposits, processing facilities and opportunities to recover rare earth elements from previously mined materials.",
+      "id": "F5",
+      "kind": "statement",
+      "published": "2026-12-09T04:54:41Z",
+      "publisher": "Geoscience Australia",
+      "retrieved": "2026-12-22T09:09:36Z",
+      "source_title": "Australia’s first national rare earth assessment maps future opportunities",
+      "source_url": "https://www.ga.gov.au/news/australias-first-national-rare-earth-assessment-maps-future-opportunities"
+    },
+    {
+      "claim": "Rare earth elements are critical minerals used in clean energy technologies, advanced manufacturing, communications and defence industries.",
+      "event_date": null,
+      "evidence": "Rare earth elements are critical minerals used in clean energy technologies, advanced manufacturing, communications and defence industries.",
+      "id": "F6",
+      "kind": "statement",
+      "published": "2026-12-09T04:54:41Z",
+      "publisher": "Geoscience Australia",
+      "retrieved": "2026-12-22T09:09:36Z",
+      "source_title": "Australia’s first national rare earth assessment maps future opportunities",
+      "source_url": "https://www.ga.gov.au/news/australias-first-national-rare-earth-assessment-maps-future-opportunities"
+    },
+    {
+      "claim": "The assessment identifies 16 prospective regions for rare earth element exploration across Australia, highlighting areas that warrant further investigation.",
+      "event_date": null,
+      "evidence": "The assessment identifies 16 prospective regions for rare earth element exploration across Australia, highlighting areas that warrant further investigation.",
+      "id": "F7",
+      "kind": "statement",
+      "published": "2026-12-09T04:54:41Z",
+      "publisher": "Geoscience Australia",
+      "retrieved": "2026-12-22T09:09:36Z",
+      "source_title": "Australia’s first national rare earth assessment maps future opportunities",
+      "source_url": "https://www.ga.gov.au/news/australias-first-national-rare-earth-assessment-maps-future-opportunities"
+    },
+    {
+      "claim": "It also brings together information on known deposits, their progress towards development, and the location and operational status of deposits and processing facilities.",
+      "event_date": null,
+      "evidence": "It also brings together information on known deposits, their progress towards development, and the location and operational status of deposits and processing facilities.",
+      "id": "F8",
+      "kind": "statement",
+      "published": "2026-12-09T04:54:41Z",
+      "publisher": "Geoscience Australia",
+      "retrieved": "2026-12-22T09:09:36Z",
+      "source_title": "Australia’s first national rare earth assessment maps future opportunities",
+      "source_url": "https://www.ga.gov.au/news/australias-first-national-rare-earth-assessment-maps-future-opportunities"
+    },
+    {
+      "claim": "Together, this gives mineral explorers, investors and governments a clearer view of Australia’s rare earth element opportunities, including where new discoveries and future supply may be possible.",
+      "event_date": null,
+      "evidence": "Together, this gives mineral explorers, investors and governments a clearer view of Australia’s rare earth element opportunities, including where new discoveries and future supply may be possible.",
+      "id": "F9",
+      "kind": "statement",
+      "published": "2026-12-09T04:54:41Z",
+      "publisher": "Geoscience Australia",
+      "retrieved": "2026-12-22T09:09:36Z",
+      "source_title": "Australia’s first national rare earth assessment maps future opportunities",
+      "source_url": "https://www.ga.gov.au/news/australias-first-national-rare-earth-assessment-maps-future-opportunities"
+    },
+    {
+      "claim": "By bringing this information together in one accessible national resource, the assessment provides an evidence base to support decisions about exploration, investment, policy and future resource development.",
+      "event_date": null,
+      "evidence": "By bringing this information together in one accessible national resource, the assessment provides an evidence base to support decisions about exploration, investment, policy and future resource development.",
+      "id": "F10",
+      "kind": "statement",
+      "published": "2026-12-09T04:54:41Z",
+      "publisher": "Geoscience Australia",
+      "retrieved": "2026-12-22T09:09:36Z",
+      "source_title": "Australia’s first national rare earth assessment maps future opportunities",
+      "source_url": "https://www.ga.gov.au/news/australias-first-national-rare-earth-assessment-maps-future-opportunities"
+    },
+    {
+      "claim": "The rare earth elements assessment marks the beginning of a broader national program to improve Australia’s understanding of minerals on Australia’s Critical Minerals List and Strategic Materials List.",
+      "event_date": null,
+      "evidence": "The rare earth elements assessment marks the beginning of a broader national program to improve Australia’s understanding of minerals on Australia’s Critical Minerals List and Strategic Materials List.",
+      "id": "F11",
+      "kind": "statement",
+      "published": "2026-12-09T04:54:41Z",
+      "publisher": "Geoscience Australia",
+      "retrieved": "2026-12-22T09:09:36Z",
+      "source_title": "Australia’s first national rare earth assessment maps future opportunities",
+      "source_url": "https://www.ga.gov.au/news/australias-first-national-rare-earth-assessment-maps-future-opportunities"
+    },
+    {
+      "claim": "For Australia and its international partners, these assessments covering minerals will support long-term economic development by building a stronger national evidence base to guide future exploration and inform future supply opportunities.",
+      "event_date": null,
+      "evidence": "For Australia and its international partners, these assessments covering minerals will support long-term economic development by building a stronger national evidence base to guide future exploration and inform future supply opportunities.",
+      "id": "F12",
+      "kind": "statement",
+      "published": "2026-12-09T04:54:41Z",
+      "publisher": "Geoscience Australia",
+      "retrieved": "2026-12-22T09:09:36Z",
+      "source_title": "Australia’s first national rare earth assessment maps future opportunities",
+      "source_url": "https://www.ga.gov.au/news/australias-first-national-rare-earth-assessment-maps-future-opportunities"
+    },
+    {
+      "claim": "Integrated rare earth element prospectivity across Australia, showing 16 priority regions identified through multi-criteria mineral potential assessments of clay-hosted, unconformity-related, carbonatite-related, and heavy mineral sands rare earth element mineral systems.",
+      "event_date": null,
+      "evidence": "Integrated rare earth element prospectivity across Australia, showing 16 priority regions identified through multi-criteria mineral potential assessments of clay-hosted, unconformity-related, carbonatite-related, and heavy mineral sands rare earth element mineral systems.",
+      "id": "F13",
+      "kind": "statement",
+      "published": "2026-12-09T04:54:41Z",
+      "publisher": "Geoscience Australia",
+      "retrieved": "2026-12-22T09:09:36Z",
+      "source_title": "Australia’s first national rare earth assessment maps future opportunities",
+      "source_url": "https://www.ga.gov.au/news/australias-first-national-rare-earth-assessment-maps-future-opportunities"
+    },
+    {
+      "claim": "The map also highlights known rare earth element occurrences, deposits by development stage, processing infrastructure, and opportunities for remining and value-added processing.",
+      "event_date": null,
+      "evidence": "The map also highlights known rare earth element occurrences, deposits by development stage, processing infrastructure, and opportunities for remining and value-added processing.",
+      "id": "F14",
+      "kind": "statement",
+      "published": "2026-12-09T04:54:41Z",
+      "publisher": "Geoscience Australia",
+      "retrieved": "2026-12-22T09:09:36Z",
+      "source_title": "Australia’s first national rare earth assessment maps future opportunities",
+      "source_url": "https://www.ga.gov.au/news/australias-first-national-rare-earth-assessment-maps-future-opportunities"
+    }
+  ],
+  "item": {
+    "id": "189a4aeb494f6fed",
+    "source": "ga-news",
+    "url": "https://www.ga.gov.au/news/australias-first-national-rare-earth-assessment-maps-future-opportunities"
+  },
+  "kind": "news",
+  "model": {
+    "completion_tokens": 862,
+    "prompt_tokens": 2263,
+    "seconds": 72.1
+  },
+  "reasons": [],
+  "score": 85,
+  "stats": {
+    "avg_sentence_words": 9.8,
+    "facts": 14,
+    "figure_attribution": 1.0,
+    "flesch": 8.9,
+    "max_similarity_existing": 0.0,
+    "source_8gram_overlap": 0.024,
+    "speculative_phrases": [],
+    "words": 433
+  },
+  "title": "Australia's First Rare Earth Assessment Maps Future Opportunities"
+}

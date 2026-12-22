@@ -1,0 +1,147 @@
+{
+  "attempts": [
+    {
+      "content_id": "d86b220723b3da75",
+      "decision": "published",
+      "item_id": "2026-W52",
+      "kind": "research",
+      "model_stats": {},
+      "path": "content/articles/2026/mining-and-mineral-processing-research-roundup-22-december-2026.md",
+      "reasons": [],
+      "score": 100,
+      "seconds": 0.0,
+      "source_id": "crossref",
+      "title": "Mining and mineral processing research roundup, 22 December 2026",
+      "url": ""
+    },
+    {
+      "content_id": "0a76240c63abf317",
+      "decision": "published",
+      "item_id": "189a4aeb494f6fed",
+      "kind": "news",
+      "model_stats": {
+        "completion_tokens": 862,
+        "prompt_tokens": 2263,
+        "seconds": 72.1
+      },
+      "path": "content/articles/2026/australia-s-first-rare-earth-assessment-maps-future-opportunities.md",
+      "reasons": [],
+      "score": 85,
+      "seconds": 73.8,
+      "source_id": "ga-news",
+      "title": "Australia's First Rare Earth Assessment Maps Future Opportunities",
+      "url": "https://www.ga.gov.au/news/australias-first-national-rare-earth-assessment-maps-future-opportunities"
+    },
+    {
+      "content_id": "4a34e7406196337d",
+      "decision": "skipped",
+      "item_id": "a255b8c6dc1ac751",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "source published 2026-09-18, too old to report as news"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "ga-news",
+      "title": "Delamerian project reveals new mineral and groundwater insights beneath south-eastern Australia",
+      "url": "https://www.ga.gov.au/news/delamerian-project-reveals-new-mineral-and-groundwater-insights-beneath-south-eastern-australia"
+    },
+    {
+      "content_id": "ae4e44c38442c516",
+      "decision": "skipped",
+      "item_id": "afade5886fae3554",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "source published 2026-03-02, too old to report as news"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "ga-news",
+      "title": "Release of Australia’s Identified Mineral Resources (AIMR) 2025 report",
+      "url": "https://www.ga.gov.au/news/release-of-australias-identified-mineral-resources-2025-aimr-report"
+    },
+    {
+      "content_id": "4fd49cd76f4865ec",
+      "decision": "skipped",
+      "item_id": "b62d28c8b871246c",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "source published 2024-06-19, too old to report as news"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "ga-news",
+      "title": "Geoscience Australia informing improved cyclone preparation on the Gold Coast",
+      "url": "https://www.ga.gov.au/news/geoscience-australia-informing-improved-cyclone-preparation-on-the-gold-coast"
+    },
+    {
+      "content_id": "8846cba9c3c5bce6",
+      "decision": "skipped",
+      "item_id": "372728ac1ea35efc",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "source published 2023-11-30, too old to report as news"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "ga-news",
+      "title": "New scientific drilling results suggest potential major mineral prospectivity in western NSW regions",
+      "url": "https://www.ga.gov.au/news/new-scientific-drilling-results-suggest-potential-major-mineral-prospectivity-in-western-nsw-regions"
+    },
+    {
+      "content_id": "118b297f84fade0c",
+      "decision": "skipped",
+      "item_id": "c797166ed6038485",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "source published 2023-10-24, too old to report as news"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "ga-news",
+      "title": "Mapping Australia’s heavy minerals in world-first",
+      "url": "https://www.ga.gov.au/news/mapping-australias-heavy-minerals-in-world-first"
+    }
+  ],
+  "backend": "llama.cpp",
+  "candidates": 26,
+  "engine_peak_rss_mb": 69,
+  "errors": [],
+  "finished": "2026-12-22T09:11:05Z",
+  "items_found": 331,
+  "maintenance": {
+    "broken_source_links": [],
+    "closed": [],
+    "deadline_changes": [],
+    "duplicates": [],
+    "rechecked": 0,
+    "related_updated": 0,
+    "review_due": [],
+    "unreachable": []
+  },
+  "mode": "production",
+  "model_file": "Qwen3.5-2B-Q4_K_M.gguf",
+  "model_load_seconds": 2.0,
+  "model_seconds_total": 72.1,
+  "model_server_peak_rss_mb": 3095,
+  "model_tokens_generated": 862,
+  "requests_made": 33,
+  "source_errors": {
+    "euraxess-jobs": "HTTP 403",
+    "hec-pakistan-scholarships": "ConnectTimeout (ConnectTimeout): ed by ConnectTimeoutError(<HTTPSConnection(host='www.hec.gov.pk', port=443) at 0x7f313ef99280>, 'Connection to www.hec.gov.pk timed out. (connect timeout=25)'))",
+    "ogdcl-careers": "HTTP 403"
+  },
+  "sources_failed": 3,
+  "sources_ok": 24,
+  "started": "2026-12-22T09:03:08Z"
+}
