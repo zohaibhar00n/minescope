@@ -1,0 +1,32 @@
+{
+  "attempts": [],
+  "backend": "llama.cpp",
+  "candidates": 18,
+  "engine_peak_rss_mb": 68,
+  "errors": [],
+  "finished": "2026-12-23T08:56:49Z",
+  "items_found": 331,
+  "maintenance": {
+    "broken_source_links": [],
+    "closed": [],
+    "deadline_changes": [],
+    "duplicates": [],
+    "rechecked": 0,
+    "related_updated": 0,
+    "review_due": [],
+    "unreachable": []
+  },
+  "mode": "production",
+  "model_file": "Qwen3.5-2B-Q4_K_M.gguf",
+  "model_load_seconds": 2.0,
+  "model_server_peak_rss_mb": 1951,
+  "requests_made": 28,
+  "source_errors": {
+    "euraxess-jobs": "HTTP 403",
+    "hec-pakistan-scholarships": "ConnectTimeout (ConnectTimeout): ed by ConnectTimeoutError(<HTTPSConnection(host='www.hec.gov.pk', port=443) at 0x7f9fb7e9e420>, 'Connection to www.hec.gov.pk timed out. (connect timeout=25)'))",
+    "ogdcl-careers": "HTTP 403"
+  },
+  "sources_failed": 3,
+  "sources_ok": 24,
+  "started": "2026-12-23T08:52:12Z"
+}
