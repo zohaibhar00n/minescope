@@ -1,0 +1,81 @@
+{
+  "attempts": [
+    {
+      "content_id": "923d8ada880022ee",
+      "decision": "skipped",
+      "item_id": "501da0b41acf5d7b",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "only 1 usable facts in the source; not enough for an original article"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "usgs-minerals-periodicals",
+      "title": "Iron Ore in July 2026",
+      "url": "https://www.usgs.gov/centers/national-minerals-information-center/iron-ore-statistics-and-information"
+    },
+    {
+      "content_id": "3864441c1906015c",
+      "decision": "skipped",
+      "item_id": "e17a3b0ce9530478",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "only 1 usable facts in the source; not enough for an original article"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "usgs-minerals-periodicals",
+      "title": "Sulfur in August 2026",
+      "url": "https://www.usgs.gov/centers/national-minerals-information-center/sulfur-statistics-and-information"
+    },
+    {
+      "content_id": "00e89b81cbab37c4",
+      "decision": "skipped",
+      "item_id": "8572894e2d417a3a",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "only 1 usable facts in the source; not enough for an original article"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "usgs-minerals-periodicals",
+      "title": "Iron and Steel Scrap in January 2026",
+      "url": "https://www.usgs.gov/centers/national-minerals-information-center/iron-and-steel-scrap-statistics-and-information"
+    }
+  ],
+  "backend": "llama.cpp",
+  "candidates": 20,
+  "engine_peak_rss_mb": 68,
+  "errors": [],
+  "finished": "2026-12-24T09:01:33Z",
+  "items_found": 331,
+  "maintenance": {
+    "broken_source_links": [],
+    "closed": [],
+    "deadline_changes": [],
+    "duplicates": [],
+    "rechecked": 0,
+    "related_updated": 0,
+    "review_due": [],
+    "unreachable": []
+  },
+  "mode": "production",
+  "model_file": "Qwen3.5-2B-Q4_K_M.gguf",
+  "model_load_seconds": 2.0,
+  "model_server_peak_rss_mb": 1951,
+  "requests_made": 30,
+  "source_errors": {
+    "euraxess-jobs": "HTTP 403",
+    "hec-pakistan-scholarships": "ConnectTimeout (ConnectTimeout): ed by ConnectTimeoutError(<HTTPSConnection(host='www.hec.gov.pk', port=443) at 0x7fd51149a510>, 'Connection to www.hec.gov.pk timed out. (connect timeout=25)'))",
+    "ogdcl-careers": "HTTP 403"
+  },
+  "sources_failed": 3,
+  "sources_ok": 24,
+  "started": "2026-12-24T08:57:17Z"
+}
