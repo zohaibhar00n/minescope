@@ -1,0 +1,89 @@
+{
+  "attempts": [],
+  "backend": "llama.cpp",
+  "candidates": 16,
+  "engine_peak_rss_mb": 66,
+  "errors": [],
+  "finished": "2026-12-28T09:57:59Z",
+  "items_found": 329,
+  "maintenance": {
+    "broken_source_links": [
+      {
+        "id": "d86b220723b3da75",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.mineng.2026.111172"
+      },
+      {
+        "id": "d86b220723b3da75",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.hydromet.2026.107019"
+      },
+      {
+        "id": "d86b220723b3da75",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.hydromet.2026.107020"
+      },
+      {
+        "id": "d86b220723b3da75",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.hydromet.2026.106997"
+      },
+      {
+        "id": "d86b220723b3da75",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.hydromet.2026.106988"
+      },
+      {
+        "id": "d86b220723b3da75",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.ijrmms.2026.106809"
+      },
+      {
+        "id": "d86b220723b3da75",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.mineng.2026.111132"
+      },
+      {
+        "id": "d86b220723b3da75",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.mineng.2026.111131"
+      },
+      {
+        "id": "d86b220723b3da75",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.mineng.2026.111151"
+      },
+      {
+        "id": "d86b220723b3da75",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.mineng.2026.111133"
+      },
+      {
+        "id": "d86b220723b3da75",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.mineng.2026.111148"
+      },
+      {
+        "id": "d86b220723b3da75",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.mineng.2026.111144"
+      }
+    ],
+    "closed": [],
+    "deadline_changes": [],
+    "duplicates": [],
+    "rechecked": 0,
+    "related_updated": 0,
+    "review_due": [],
+    "unreachable": []
+  },
+  "mode": "production",
+  "model_file": "Qwen3.5-2B-Q4_K_M.gguf",
+  "model_load_seconds": 2.0,
+  "model_server_peak_rss_mb": 1951,
+  "requests_made": 24,
+  "source_errors": {},
+  "sources_failed": 0,
+  "sources_ok": 24,
+  "started": "2026-12-28T09:54:17Z"
+}
