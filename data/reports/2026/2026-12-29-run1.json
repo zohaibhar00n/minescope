@@ -1,0 +1,104 @@
+{
+  "attempts": [
+    {
+      "content_id": "90b92d71cc8ac0c5",
+      "decision": "published",
+      "item_id": "2026-W53",
+      "kind": "research",
+      "model_stats": {},
+      "path": "content/articles/2026/mining-and-mineral-processing-research-roundup-29-december-2026.md",
+      "reasons": [],
+      "score": 100,
+      "seconds": 0.0,
+      "source_id": "crossref",
+      "title": "Mining and mineral processing research roundup, 29 December 2026",
+      "url": ""
+    }
+  ],
+  "backend": "llama.cpp",
+  "candidates": 16,
+  "engine_peak_rss_mb": 65,
+  "errors": [],
+  "finished": "2026-12-29T09:47:09Z",
+  "items_found": 329,
+  "maintenance": {
+    "broken_source_links": [
+      {
+        "id": "90b92d71cc8ac0c5",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.mineng.2026.111162"
+      },
+      {
+        "id": "90b92d71cc8ac0c5",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.mineng.2026.111136"
+      },
+      {
+        "id": "90b92d71cc8ac0c5",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.hydromet.2026.107015"
+      },
+      {
+        "id": "90b92d71cc8ac0c5",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.hydromet.2026.107032"
+      },
+      {
+        "id": "90b92d71cc8ac0c5",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.hydromet.2026.107017"
+      },
+      {
+        "id": "90b92d71cc8ac0c5",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.hydromet.2026.107021"
+      },
+      {
+        "id": "90b92d71cc8ac0c5",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.hydromet.2026.106972"
+      },
+      {
+        "id": "90b92d71cc8ac0c5",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.hydromet.2026.107025"
+      },
+      {
+        "id": "90b92d71cc8ac0c5",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.mineng.2026.111150"
+      },
+      {
+        "id": "90b92d71cc8ac0c5",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.mineng.2026.111180"
+      },
+      {
+        "id": "90b92d71cc8ac0c5",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.mineng.2026.111156"
+      },
+      {
+        "id": "90b92d71cc8ac0c5",
+        "status": 403,
+        "url": "https://doi.org/10.1016/j.mineng.2026.111169"
+      }
+    ],
+    "closed": [],
+    "deadline_changes": [],
+    "duplicates": [],
+    "rechecked": 0,
+    "related_updated": 0,
+    "review_due": [],
+    "unreachable": []
+  },
+  "mode": "production",
+  "model_file": "Qwen3.5-2B-Q4_K_M.gguf",
+  "model_load_seconds": 2.0,
+  "model_server_peak_rss_mb": 2166,
+  "requests_made": 24,
+  "source_errors": {},
+  "sources_failed": 0,
+  "sources_ok": 24,
+  "started": "2026-12-29T09:42:44Z"
+}

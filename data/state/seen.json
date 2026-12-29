@@ -5,6 +5,13 @@
     "status": "skipped",
     "updated": "2026-12-21T15:48:07Z"
   },
+  "13087c21059f3804": {
+    "content_id": "90b92d71cc8ac0c5",
+    "first_seen": "2026-12-29T09:46:00Z",
+    "reason": "included in digest",
+    "status": "published",
+    "updated": "2026-12-29T09:46:00Z"
+  },
   "162e6b0a5d0f3235": {
     "content_id": "d86b220723b3da75",
     "first_seen": "2026-12-22T09:09:36Z",
@@ -18,6 +25,13 @@
     "reason": "",
     "status": "published",
     "updated": "2026-12-22T09:10:50Z"
+  },
+  "18f58f6c3a2fe820": {
+    "content_id": "90b92d71cc8ac0c5",
+    "first_seen": "2026-12-29T09:46:00Z",
+    "reason": "included in digest",
+    "status": "published",
+    "updated": "2026-12-29T09:46:00Z"
   },
   "1a0befe295479a0c": {
     "first_seen": "2026-12-21T15:48:32Z",
@@ -37,6 +51,20 @@
     "reason": "included in digest",
     "status": "published",
     "updated": "2026-12-22T09:09:36Z"
+  },
+  "2e3b8a39b41975a5": {
+    "content_id": "90b92d71cc8ac0c5",
+    "first_seen": "2026-12-29T09:46:00Z",
+    "reason": "included in digest",
+    "status": "published",
+    "updated": "2026-12-29T09:46:00Z"
+  },
+  "3039d3cfd1c9e64c": {
+    "content_id": "90b92d71cc8ac0c5",
+    "first_seen": "2026-12-29T09:46:00Z",
+    "reason": "included in digest",
+    "status": "published",
+    "updated": "2026-12-29T09:46:00Z"
   },
   "372728ac1ea35efc": {
     "first_seen": "2026-12-22T09:11:01Z",
@@ -94,6 +122,20 @@
     "status": "published",
     "updated": "2026-12-22T09:09:36Z"
   },
+  "60233cda80460326": {
+    "content_id": "90b92d71cc8ac0c5",
+    "first_seen": "2026-12-29T09:46:00Z",
+    "reason": "included in digest",
+    "status": "published",
+    "updated": "2026-12-29T09:46:00Z"
+  },
+  "6c1902f33d418ef8": {
+    "content_id": "90b92d71cc8ac0c5",
+    "first_seen": "2026-12-29T09:46:00Z",
+    "reason": "included in digest",
+    "status": "published",
+    "updated": "2026-12-29T09:46:00Z"
+  },
   "6f33921268b532c8": {
     "content_id": "d86b220723b3da75",
     "first_seen": "2026-12-22T09:09:36Z",
@@ -121,6 +163,13 @@
     "status": "skipped",
     "updated": "2026-12-24T09:01:33Z"
   },
+  "8bd87f9e06aafb1d": {
+    "content_id": "90b92d71cc8ac0c5",
+    "first_seen": "2026-12-29T09:46:00Z",
+    "reason": "included in digest",
+    "status": "published",
+    "updated": "2026-12-29T09:46:00Z"
+  },
   "96b9c4dad36803c1": {
     "first_seen": "2026-12-21T15:48:21Z",
     "reason": "source published 2025-03-07, too old to report as news",
@@ -133,6 +182,13 @@
     "reason": "included in digest",
     "status": "published",
     "updated": "2026-12-22T09:09:36Z"
+  },
+  "9bf41f7a03e9171a": {
+    "content_id": "90b92d71cc8ac0c5",
+    "first_seen": "2026-12-29T09:46:00Z",
+    "reason": "included in digest",
+    "status": "published",
+    "updated": "2026-12-29T09:46:00Z"
   },
   "a255b8c6dc1ac751": {
     "first_seen": "2026-12-22T09:10:53Z",
@@ -198,6 +254,27 @@
     "status": "skipped",
     "updated": "2026-12-21T15:48:28Z"
   },
+  "ccb5f5a67cd3ab1e": {
+    "content_id": "90b92d71cc8ac0c5",
+    "first_seen": "2026-12-29T09:46:00Z",
+    "reason": "included in digest",
+    "status": "published",
+    "updated": "2026-12-29T09:46:00Z"
+  },
+  "d0cc81fddb96a798": {
+    "content_id": "90b92d71cc8ac0c5",
+    "first_seen": "2026-12-29T09:46:00Z",
+    "reason": "included in digest",
+    "status": "published",
+    "updated": "2026-12-29T09:46:00Z"
+  },
+  "d243fbab59606fed": {
+    "content_id": "90b92d71cc8ac0c5",
+    "first_seen": "2026-12-29T09:46:00Z",
+    "reason": "included in digest",
+    "status": "published",
+    "updated": "2026-12-29T09:46:00Z"
+  },
   "d70639138bd3a823": {
     "first_seen": "2026-12-21T15:48:25Z",
     "reason": "source published 2024-08-01, too old to report as news",
@@ -209,6 +286,13 @@
     "reason": "only 1 usable facts in the source; not enough for an original article",
     "status": "skipped",
     "updated": "2026-12-24T09:01:29Z"
+  },
+  "e2d995c7b2251296": {
+    "content_id": "90b92d71cc8ac0c5",
+    "first_seen": "2026-12-29T09:46:00Z",
+    "reason": "included in digest",
+    "status": "published",
+    "updated": "2026-12-29T09:46:00Z"
   },
   "f7753145dc8d2487": {
     "content_id": "d86b220723b3da75",

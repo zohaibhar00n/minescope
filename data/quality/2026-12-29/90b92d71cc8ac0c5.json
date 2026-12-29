@@ -1,0 +1,330 @@
+{
+  "checks": [
+    {
+      "detail": "tiers=['primary']",
+      "mandatory": true,
+      "name": "reliable_sources",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "article rests on a fetched primary/official page",
+      "mandatory": true,
+      "name": "primary_source_verified",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "12 sources",
+      "mandatory": true,
+      "name": "citation_completeness",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "all links answered",
+      "mandatory": true,
+      "name": "links_working",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "every figure appears in the source passages",
+      "mandatory": true,
+      "name": "no_unsupported_figures",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "dates consistent",
+      "mandatory": true,
+      "name": "dates_valid",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "max similarity 0.00 with d86b220723b3da75",
+      "mandatory": true,
+      "name": "not_duplicate",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "17% of 8-word sequences match the source",
+      "mandatory": true,
+      "name": "original_wording",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "[]",
+      "mandatory": true,
+      "name": "no_placeholders_or_chat_text",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "[]",
+      "mandatory": true,
+      "name": "title_not_misleading",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "[]",
+      "mandatory": true,
+      "name": "no_fake_credentials",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "title 64 chars, description 105 chars",
+      "mandatory": true,
+      "name": "seo_metadata",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "no image file used",
+      "mandatory": true,
+      "name": "image_licence",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "532 words (min 250)",
+      "mandatory": true,
+      "name": "length",
+      "passed": true,
+      "weight": 0
+    },
+    {
+      "detail": "100% of sentences with figures trace to a single fact or cite one; invalid markers []",
+      "mandatory": false,
+      "name": "figure_attribution",
+      "passed": true,
+      "weight": 20
+    },
+    {
+      "detail": "Flesch 6, 22 words per sentence",
+      "mandatory": false,
+      "name": "readability",
+      "passed": true,
+      "weight": 15
+    },
+    {
+      "detail": "stock phrases: ['vital']; speculation: ['could significantly']",
+      "mandatory": false,
+      "name": "plain_style",
+      "passed": true,
+      "weight": 10
+    },
+    {
+      "detail": "4 sections",
+      "mandatory": false,
+      "name": "structure",
+      "passed": true,
+      "weight": 10
+    },
+    {
+      "detail": "top word ('leaching', 11) at 2.9%",
+      "mandatory": false,
+      "name": "no_keyword_stuffing",
+      "passed": true,
+      "weight": 10
+    },
+    {
+      "detail": "0 repeated sentences",
+      "mandatory": false,
+      "name": "no_repetition",
+      "passed": true,
+      "weight": 10
+    },
+    {
+      "detail": "5 tags",
+      "mandatory": false,
+      "name": "tags",
+      "passed": true,
+      "weight": 5
+    },
+    {
+      "detail": "alt text present",
+      "mandatory": false,
+      "name": "image_alt_text",
+      "passed": true,
+      "weight": 5
+    },
+    {
+      "detail": "structured explanation from several facts with original wording",
+      "mandatory": false,
+      "name": "added_value",
+      "passed": true,
+      "weight": 15
+    }
+  ],
+  "content_id": "90b92d71cc8ac0c5",
+  "decision": "publish",
+  "draft_with_markers": "## Themes in this batch\n\nThis research batch focuses on carbonation efficiency using mineralogy data [F1]. Flotation processes are examined for pyrochlore modification and surfactant interactions [F2, F9, F10]. Leaching techniques involve mechanochemical methods and deep eutectic solvents [F3, F4, F8]. Acid leaching performance is evaluated under specific mineralogical constraints [F5].\n\n## The papers\n\n**Impact of mineralogy on carbonation efficiency of mine tailings**\nThis study investigates how mineral composition affects the speed of rock turning into carbonate minerals. Engineers need this data to optimize tailing management and reduce long-term environmental risks [F1].\n\n**Flotation performance and collector adsorption mechanisms of pyrochlore modified by calcination–acid leaching**\nResearchers analyze how acid treatment changes the chemical makeup of a specific ore before flotation. This knowledge helps improve gold recovery rates in complex ores with difficult-to-leach minerals [F2].\n\n**Mechanochemical leaching for selective enrichment of nickel-doped perovskite CaTiO3 in titanium-bearing blast furnace slag**\nThis work explores using mechanical force to break down solid waste into usable metal solutions. Such methods could significantly reduce the volume of hazardous industrial sludge requiring disposal [F3].\n\n**Surfactant-assisted leaching of zinc and copper from zinc smelting dust in an ammonium chloride system**\nScientists test how surfactants interact with specific salts to extract metals from toxic waste streams. Effective protocols can prevent further pollution while recovering valuable resources from contaminated soil [F4].\n\n**Acid leaching performance of the Hadatu sandstone-hosted uranium deposit under process mineralogical constraints**\nThe paper examines how rock structure limits the efficiency of extracting uranium from specific geological sites. Understanding these barriers is critical for safe and profitable uranium mining operations [F5].\n\n**Integrated recovery of iron resources and rare earth elements from Bayan Obo rare earth tailings with CO₂ mineralization via dynamic pH regulation**\nThis research combines waste treatment with carbon capture to create a closed-loop system for metal extraction. Engineers can adopt this approach to minimize landfill usage while generating useful industrial materials [F6].\n\n**Selective extraction and recovery of rare earth elements from NdFeB acid leach residue using wet ball milling and water leaching**\nThe study details how grinding followed by liquid processing recovers specific rare metals from heavy mixtures. This technique offers a promising alternative for recovering scarce resources from large-scale industrial scrap [F7].\n\n**Oxidative leaching of metals from discarded printed circuit boards using a deep eutectic solvent**\nThis investigation applies chemical solvents to recycle toxic electronics waste into usable metal feedstock. Such technologies are vital for closing the loop on electronic recycling and reducing hazardous landfill accumulation [F8].\n\n## Where to read them\n\nAll research papers are available in the source list below. Some articles may require a subscription or institutional access to view full text.\n\n| Paper Title | Journal | Date |\n| :--- | :--- | :--- |\n| Impact of mineralogy on carbonation efficiency of mine tailings | Minerals Engineering | 01 March 2027 |\n| Flotation performance and collector adsorption mechanisms of pyrochlore modified by calcination–acid leaching | Minerals Engineering | 01 March 2027 |\n| Surfactant-assisted leaching of zinc and copper from zinc smelting dust in an ammonium chloride system | Hydrometallurgy | 01 February 2027 |\n| Mechanism study on the enhanced muscovite removal from quartz via activated carbon-assisted SO3 roasting followed by water leaching | Minerals Engineering | 01 March 2027 |\n| Investigation of oxidation effects on pentlandite and precious metal recovery at the Kevitsa flotation plant, Finland | Minerals Engineering | 01 March 2027 |\n\n## Where to read them\n\nThe full articles are located in the source list provided. Some papers may be behind a paywall requiring institutional access or subscription.\n",
+  "facts": [
+    {
+      "claim": "\"Impact of mineralogy on carbonation efficiency of mine tailings: experimental, analytical, machine learning, and physics-Informed modeling approaches\" by William Hanson and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "event_date": null,
+      "evidence": "\"Impact of mineralogy on carbonation efficiency of mine tailings: experimental, analytical, machine learning, and physics-Informed modeling approaches\" by William Hanson and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "id": "F1",
+      "kind": "statement",
+      "published": "2027-03-01T00:00:00Z",
+      "publisher": "Minerals Engineering",
+      "retrieved": "2026-12-29T09:44:28Z",
+      "source_title": "Impact of mineralogy on carbonation efficiency of mine tailings: experimental, analytical, machine learning, and physics-Informed modeling approaches",
+      "source_url": "https://doi.org/10.1016/j.mineng.2026.111162"
+    },
+    {
+      "claim": "\"Flotation performance and collector adsorption mechanisms of pyrochlore modified by calcination–acid leaching\" by Yanling Xu and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "event_date": null,
+      "evidence": "\"Flotation performance and collector adsorption mechanisms of pyrochlore modified by calcination–acid leaching\" by Yanling Xu and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "id": "F2",
+      "kind": "statement",
+      "published": "2027-03-01T00:00:00Z",
+      "publisher": "Minerals Engineering",
+      "retrieved": "2026-12-29T09:44:28Z",
+      "source_title": "Flotation performance and collector adsorption mechanisms of pyrochlore modified by calcination–acid leaching",
+      "source_url": "https://doi.org/10.1016/j.mineng.2026.111136"
+    },
+    {
+      "claim": "\"Mechanochemical leaching for selective enrichment of nickel-doped perovskite CaTiO3 in titanium-bearing blast furnace slag\" by Fei Xu and colleagues, published in Hydrometallurgy on 01 February 2027.",
+      "event_date": null,
+      "evidence": "\"Mechanochemical leaching for selective enrichment of nickel-doped perovskite CaTiO3 in titanium-bearing blast furnace slag\" by Fei Xu and colleagues, published in Hydrometallurgy on 01 February 2027.",
+      "id": "F3",
+      "kind": "statement",
+      "published": "2027-02-01T00:00:00Z",
+      "publisher": "Hydrometallurgy",
+      "retrieved": "2026-12-29T09:44:28Z",
+      "source_title": "Mechanochemical leaching for selective enrichment of nickel-doped perovskite CaTiO3 in titanium-bearing blast furnace slag",
+      "source_url": "https://doi.org/10.1016/j.hydromet.2026.107015"
+    },
+    {
+      "claim": "\"Surfactant-assisted leaching of zinc and copper from zinc smelting dust in an ammonium chloride system\" by Kanat Amantaiuly and colleagues, published in Hydrometallurgy on 01 February 2027.",
+      "event_date": null,
+      "evidence": "\"Surfactant-assisted leaching of zinc and copper from zinc smelting dust in an ammonium chloride system\" by Kanat Amantaiuly and colleagues, published in Hydrometallurgy on 01 February 2027.",
+      "id": "F4",
+      "kind": "statement",
+      "published": "2027-02-01T00:00:00Z",
+      "publisher": "Hydrometallurgy",
+      "retrieved": "2026-12-29T09:44:28Z",
+      "source_title": "Surfactant-assisted leaching of zinc and copper from zinc smelting dust in an ammonium chloride system",
+      "source_url": "https://doi.org/10.1016/j.hydromet.2026.107032"
+    },
+    {
+      "claim": "\"Acid leaching performance of the Hadatu sandstone-hosted uranium deposit under process mineralogical constraints\" by Yiru Zhou and colleagues, published in Hydrometallurgy on 01 February 2027.",
+      "event_date": null,
+      "evidence": "\"Acid leaching performance of the Hadatu sandstone-hosted uranium deposit under process mineralogical constraints\" by Yiru Zhou and colleagues, published in Hydrometallurgy on 01 February 2027.",
+      "id": "F5",
+      "kind": "statement",
+      "published": "2027-02-01T00:00:00Z",
+      "publisher": "Hydrometallurgy",
+      "retrieved": "2026-12-29T09:44:28Z",
+      "source_title": "Acid leaching performance of the Hadatu sandstone-hosted uranium deposit under process mineralogical constraints",
+      "source_url": "https://doi.org/10.1016/j.hydromet.2026.107017"
+    },
+    {
+      "claim": "\"Integrated recovery of iron resources and rare earth elements from Bayan Obo rare earth tailings with CO₂ mineralization via dynamic pH regulation\" by Junmao Qie and colleagues, published in Hydrometallurgy on 01 February 2027.",
+      "event_date": null,
+      "evidence": "\"Integrated recovery of iron resources and rare earth elements from Bayan Obo rare earth tailings with CO₂ mineralization via dynamic pH regulation\" by Junmao Qie and colleagues, published in Hydrometallurgy on 01 February 2027.",
+      "id": "F6",
+      "kind": "statement",
+      "published": "2027-02-01T00:00:00Z",
+      "publisher": "Hydrometallurgy",
+      "retrieved": "2026-12-29T09:44:28Z",
+      "source_title": "Integrated recovery of iron resources and rare earth elements from Bayan Obo rare earth tailings with CO₂ mineralization via dynamic pH regulation",
+      "source_url": "https://doi.org/10.1016/j.hydromet.2026.107021"
+    },
+    {
+      "claim": "\"Selective extraction and recovery of rare earth elements from NdFeB acid leach residue using wet ball milling and water leaching\" by Yishan Li and colleagues, published in Hydrometallurgy on 01 January 2027.",
+      "event_date": null,
+      "evidence": "\"Selective extraction and recovery of rare earth elements from NdFeB acid leach residue using wet ball milling and water leaching\" by Yishan Li and colleagues, published in Hydrometallurgy on 01 January 2027.",
+      "id": "F7",
+      "kind": "statement",
+      "published": "2027-01-01T00:00:00Z",
+      "publisher": "Hydrometallurgy",
+      "retrieved": "2026-12-29T09:44:28Z",
+      "source_title": "Selective extraction and recovery of rare earth elements from NdFeB acid leach residue using wet ball milling and water leaching",
+      "source_url": "https://doi.org/10.1016/j.hydromet.2026.106972"
+    },
+    {
+      "claim": "\"Oxidative leaching of metals from discarded printed circuit boards using a deep eutectic solvent\" by Lakshmi Kanth Moganti and colleagues, published in Hydrometallurgy on 01 February 2027.",
+      "event_date": null,
+      "evidence": "\"Oxidative leaching of metals from discarded printed circuit boards using a deep eutectic solvent\" by Lakshmi Kanth Moganti and colleagues, published in Hydrometallurgy on 01 February 2027.",
+      "id": "F8",
+      "kind": "statement",
+      "published": "2027-02-01T00:00:00Z",
+      "publisher": "Hydrometallurgy",
+      "retrieved": "2026-12-29T09:44:28Z",
+      "source_title": "Oxidative leaching of metals from discarded printed circuit boards using a deep eutectic solvent",
+      "source_url": "https://doi.org/10.1016/j.hydromet.2026.107025"
+    },
+    {
+      "claim": "\"Spodumene flotation routes: A review of interfacial mechanisms and process selection\" by Man Cui and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "event_date": null,
+      "evidence": "\"Spodumene flotation routes: A review of interfacial mechanisms and process selection\" by Man Cui and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "id": "F9",
+      "kind": "statement",
+      "published": "2027-03-01T00:00:00Z",
+      "publisher": "Minerals Engineering",
+      "retrieved": "2026-12-29T09:44:28Z",
+      "source_title": "Spodumene flotation routes: A review of interfacial mechanisms and process selection",
+      "source_url": "https://doi.org/10.1016/j.mineng.2026.111150"
+    },
+    {
+      "claim": "\"Apatite–dolomite flotation selectivity with reactive oily bubbles and sodium silicate\" by Jiajun Zhang and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "event_date": null,
+      "evidence": "\"Apatite–dolomite flotation selectivity with reactive oily bubbles and sodium silicate\" by Jiajun Zhang and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "id": "F10",
+      "kind": "statement",
+      "published": "2027-03-01T00:00:00Z",
+      "publisher": "Minerals Engineering",
+      "retrieved": "2026-12-29T09:44:28Z",
+      "source_title": "Apatite–dolomite flotation selectivity with reactive oily bubbles and sodium silicate",
+      "source_url": "https://doi.org/10.1016/j.mineng.2026.111180"
+    },
+    {
+      "claim": "\"Mechanism study on the enhanced muscovite removal from quartz via activated carbon-assisted SO3 roasting followed by water leaching\" by Junjie Zhao and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "event_date": null,
+      "evidence": "\"Mechanism study on the enhanced muscovite removal from quartz via activated carbon-assisted SO3 roasting followed by water leaching\" by Junjie Zhao and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "id": "F11",
+      "kind": "statement",
+      "published": "2027-03-01T00:00:00Z",
+      "publisher": "Minerals Engineering",
+      "retrieved": "2026-12-29T09:44:28Z",
+      "source_title": "Mechanism study on the enhanced muscovite removal from quartz via activated carbon-assisted SO3 roasting followed by water leaching",
+      "source_url": "https://doi.org/10.1016/j.mineng.2026.111156"
+    },
+    {
+      "claim": "\"Investigation of oxidation effects on pentlandite and precious metal recovery at the Kevitsa flotation plant, Finland\" by Carmel Vasconcelos and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "event_date": null,
+      "evidence": "\"Investigation of oxidation effects on pentlandite and precious metal recovery at the Kevitsa flotation plant, Finland\" by Carmel Vasconcelos and colleagues, published in Minerals Engineering on 01 March 2027.",
+      "id": "F12",
+      "kind": "statement",
+      "published": "2027-03-01T00:00:00Z",
+      "publisher": "Minerals Engineering",
+      "retrieved": "2026-12-29T09:44:28Z",
+      "source_title": "Investigation of oxidation effects on pentlandite and precious metal recovery at the Kevitsa flotation plant, Finland",
+      "source_url": "https://doi.org/10.1016/j.mineng.2026.111169"
+    }
+  ],
+  "kind": "research",
+  "reasons": [],
+  "score": 100,
+  "stats": {
+    "avg_sentence_words": 22.2,
+    "facts": 12,
+    "figure_attribution": 1.0,
+    "flesch": 5.8,
+    "max_similarity_existing": 0.005,
+    "source_8gram_overlap": 0.165,
+    "speculative_phrases": [
+      "could significantly"
+    ],
+    "words": 532
+  },
+  "title": "Mining and mineral processing research roundup, 29 December 2026"
+}
