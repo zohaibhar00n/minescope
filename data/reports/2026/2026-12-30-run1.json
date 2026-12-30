@@ -1,0 +1,109 @@
+{
+  "attempts": [
+    {
+      "content_id": "a3532bb943559d82",
+      "decision": "skipped",
+      "item_id": "a36013153280add2",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "only 1 usable facts in the source; not enough for an original article"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "usgs-minerals-periodicals",
+      "title": "Cobalt in August 2026",
+      "url": "https://www.usgs.gov/centers/national-minerals-information-center/cobalt-statistics-and-information"
+    },
+    {
+      "content_id": "4f8383ce2dba6ce3",
+      "decision": "skipped",
+      "item_id": "3c764e7badae86c3",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "only 0 usable facts in the source; not enough for an original article"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "usgs-minerals-periodicals",
+      "title": "Molybdenum in October 2026",
+      "url": "https://www.usgs.gov/centers/national-minerals-information-center/molybdenum-statistics-and-information"
+    },
+    {
+      "content_id": "269d6d83500837fa",
+      "decision": "skipped",
+      "item_id": "d25ebea2046f1f62",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "only 1 usable facts in the source; not enough for an original article"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "usgs-minerals-periodicals",
+      "title": "Silicon in September 2026",
+      "url": "https://www.usgs.gov/centers/national-minerals-information-center/silicon-statistics-and-information"
+    },
+    {
+      "content_id": "e5403d1688dfe2a5",
+      "decision": "skipped",
+      "item_id": "594f0225199baab0",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "only 1 usable facts in the source; not enough for an original article"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "usgs-minerals-periodicals",
+      "title": "Chromium in September 2026",
+      "url": "https://www.usgs.gov/centers/national-minerals-information-center/chromium-statistics-and-information"
+    },
+    {
+      "content_id": "fd6a091ab0f85f6d",
+      "decision": "skipped",
+      "item_id": "3885c2c776aef536",
+      "kind": "news",
+      "model_stats": {},
+      "path": null,
+      "reasons": [
+        "only 1 usable facts in the source; not enough for an original article"
+      ],
+      "score": null,
+      "seconds": 0.0,
+      "source_id": "usgs-minerals-periodicals",
+      "title": "Titanium in the Second Quarter 2026",
+      "url": "https://www.usgs.gov/centers/national-minerals-information-center/titanium-statistics-and-information"
+    }
+  ],
+  "backend": "llama.cpp",
+  "candidates": 21,
+  "engine_peak_rss_mb": 67,
+  "errors": [],
+  "finished": "2026-12-30T09:30:20Z",
+  "items_found": 328,
+  "maintenance": {
+    "broken_source_links": [],
+    "closed": [],
+    "deadline_changes": [],
+    "duplicates": [],
+    "rechecked": 0,
+    "related_updated": 0,
+    "review_due": [],
+    "unreachable": []
+  },
+  "mode": "production",
+  "model_file": "Qwen3.5-2B-Q4_K_M.gguf",
+  "model_load_seconds": 2.0,
+  "model_server_peak_rss_mb": 1951,
+  "requests_made": 29,
+  "source_errors": {},
+  "sources_failed": 0,
+  "sources_ok": 24,
+  "started": "2026-12-30T09:26:57Z"
+}

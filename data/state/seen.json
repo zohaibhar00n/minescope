@@ -72,6 +72,18 @@
     "status": "skipped",
     "updated": "2026-12-22T09:11:01Z"
   },
+  "3885c2c776aef536": {
+    "first_seen": "2026-12-30T09:30:20Z",
+    "reason": "only 1 usable facts in the source; not enough for an original article",
+    "status": "skipped",
+    "updated": "2026-12-30T09:30:20Z"
+  },
+  "3c764e7badae86c3": {
+    "first_seen": "2026-12-30T09:30:11Z",
+    "reason": "only 0 usable facts in the source; not enough for an original article",
+    "status": "skipped",
+    "updated": "2026-12-30T09:30:11Z"
+  },
   "3dc7ec1918849e4f": {
     "first_seen": "2026-12-21T15:48:19Z",
     "reason": "source published 2026-02-03, too old to report as news",
@@ -121,6 +133,12 @@
     "reason": "included in digest",
     "status": "published",
     "updated": "2026-12-22T09:09:36Z"
+  },
+  "594f0225199baab0": {
+    "first_seen": "2026-12-30T09:30:17Z",
+    "reason": "only 1 usable facts in the source; not enough for an original article",
+    "status": "skipped",
+    "updated": "2026-12-30T09:30:17Z"
   },
   "60233cda80460326": {
     "content_id": "90b92d71cc8ac0c5",
@@ -195,6 +213,12 @@
     "reason": "source published 2026-09-18, too old to report as news",
     "status": "skipped",
     "updated": "2026-12-22T09:10:53Z"
+  },
+  "a36013153280add2": {
+    "first_seen": "2026-12-30T09:30:08Z",
+    "reason": "only 1 usable facts in the source; not enough for an original article",
+    "status": "skipped",
+    "updated": "2026-12-30T09:30:08Z"
   },
   "afade5886fae3554": {
     "first_seen": "2026-12-22T09:10:55Z",
@@ -274,6 +298,12 @@
     "reason": "included in digest",
     "status": "published",
     "updated": "2026-12-29T09:46:00Z"
+  },
+  "d25ebea2046f1f62": {
+    "first_seen": "2026-12-30T09:30:13Z",
+    "reason": "only 1 usable facts in the source; not enough for an original article",
+    "status": "skipped",
+    "updated": "2026-12-30T09:30:13Z"
   },
   "d70639138bd3a823": {
     "first_seen": "2026-12-21T15:48:25Z",
